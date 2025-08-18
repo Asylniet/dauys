@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дообучение модели</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header>
+        <ul class="custom-menu">
+            <li><a href="/">Главная</a></li>
+            <li><a href="/train">Дообучение</a></li>
+        </ul>
+    </header>
+    <div class="container transcription_container">
+        <h1>Дообучение модели Whisper</h1>
+
+        <div class="model-selection">
+            <label for="modelSelect">Выберите базовую модель для дообучения:</label>
+            <select id="modelSelect" class="dropdown" name="model_select"></select>
+        </div>
+
+        <button id="startTrainingBtn" class="btn">Начать дообучение</button>
+        <a href="/" class="btn btn-secondary">На главную</a>
+
+        <div id="progressContainer" class="progress-section" style="display: none;">
+            <p id="statusText">Статус: ожидание...</p>
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p id="progressText">0%</p>
+        </div>
+
+        <div id="resultContainer" class="result-section" style="display: none;">
+            <h3>Результат</h3>
+            <pre id="resultMessage"></pre>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modelSelect = document.getElementById("modelSelect");
+            const startTrainingBtn = document.getElementById("startTrainingBtn");
+
+            const progressContainer = document.getElementById("progressContainer");
+            const progressBar = document.getElementById("progressBar");
+            const progressText = document.getElementById("progressText");
+            const statusText = document.getElementById("statusText");
+
+            const resultContainer = document.getElementById("resultContainer");
+            const resultMessage = document.getElementById("resultMessage");
+
+            let pollingInterval;
+
+            // --- 1. Загрузка списка моделей ---
+            fetch("/list_models")
+                .then(response => response.json())
+                .then(data => {
+                    if (data.models && data.models.length > 0) {
+                        data.models.forEach(model => {
+                            const option = document.createElement("option");
+                            option.value = model;
+                            option.text = model;
+                            modelSelect.appendChild(option);
+                        });
+                        startTrainingBtn.disabled = false;
+                    } else {
+                        statusText.textContent = "Ошибка: не найдено ни одной модели в папке /models.";
+                        startTrainingBtn.disabled = true;
+                    }
+                })
+                .catch(error => {
+                    console.error("Ошибка при загрузке списка моделей:", error);
+                    statusText.textContent = "Не удалось загрузить список моделей.";
+                    startTrainingBtn.disabled = true;
+                });
+
+            // --- 2. Запуск дообучения ---
+            startTrainingBtn.addEventListener("click", () => {
+                const selectedModel = modelSelect.value;
+                if (!selectedModel) {
+                    alert("Пожалуйста, выберите модель.");
+                    return;
+                }
+
+                // Блокируем UI
+                startTrainingBtn.disabled = true;
+                modelSelect.disabled = true;
+                resultContainer.style.display = "none";
+                progressContainer.style.display = "block";
+                progressBar.style.width = "0%";
+                progressText.textContent = "0%";
+                statusText.textContent = "Отправка запроса на сервер...";
+
+                fetch("/fine_tune", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ model_name: selectedModel }),
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        // Если ответ не 2xx, обрабатываем как ошибку
+                        return response.json().then(err => { throw new Error(err.error || 'Ошибка сервера') });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.task_id) {
+                        statusText.textContent = "Задача запущена. Ожидание прогресса...";
+                        // Начинаем опрашивать статус задачи
+                        startPolling(data.task_id);
+                    } else {
+                        throw new Error(data.message || "Не удалось получить ID задачи.");
+                    }
+                })
+                .catch(handleError);
+            });
+
+            // --- 3. Отслеживание прогресса ---
+            function startPolling(taskId) {
+                pollingInterval = setInterval(() => {
+                    fetch(`/fine_tune_progress/${taskId}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            updateProgress(data);
+                            if (data.state === 'SUCCESS' || data.state === 'FAILURE') {
+                                clearInterval(pollingInterval);
+                                showResult(data);
+                                // Разблокируем UI
+                                startTrainingBtn.disabled = false;
+                                modelSelect.disabled = false;
+                            }
+                        })
+                        .catch(err => {
+                            handleError(err);
+                            clearInterval(pollingInterval);
+                        });
+                }, 2000); // Опрашиваем каждые 2 секунды
+            }
+
+            function updateProgress(data) {
+                const progress = data.progress || 0;
+                progressBar.style.width = `${progress}%`;
+                progressText.textContent = `${progress}%`;
+                statusText.textContent = `Статус: ${data.status || data.state}`;
+            }
+
+            function showResult(data) {
+                resultContainer.style.display = "block";
+                if (data.state === 'SUCCESS') {
+                    resultMessage.textContent = `Успешно завершено!\n\n${data.status}`;
+                    resultMessage.className = 'success';
+                } else {
+                    resultMessage.textContent = `Произошла ошибка!\n\n${data.error || 'Неизвестная ошибка'}`;
+                    resultMessage.className = 'error';
+                }
+            }
+
+            function handleError(error) {
+                console.error("Произошла ошибка:", error);
+                statusText.textContent = `Ошибка: ${error.message}`;
+                progressContainer.style.display = "block";
+                progressBar.style.width = "100%";
+                progressBar.style.backgroundColor = "#dc3545"; // Красный цвет для ошибки
+                startTrainingBtn.disabled = false;
+                modelSelect.disabled = false;
+            }
+        });
+        fetch('/list_models')
+    .then(response => response.json())
+    .then(data => {
+        const select = document.getElementById('model_select');
+        data.models.forEach(model => {
+            const option = document.createElement('option');
+            option.value = model;
+            option.text = model;
+            select.appendChild(option);
+        });
+    });
+document.getElementById('start_fine_tuning').addEventListener('click', () => {
+    const modelName = document.getElementById('model_select').value;
+    console.log('Selected model:', modelName); // Debug
+    fetch('/fine_tune', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model_name: modelName })
+    }).then(response => response.json())
+      .then(data => console.log(data));
+});
+    </script>
+</body>
+</html>

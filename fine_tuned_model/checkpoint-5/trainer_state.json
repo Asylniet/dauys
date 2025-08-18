@@ -1,0 +1,65 @@
+{
+  "best_metric": null,
+  "best_model_checkpoint": null,
+  "epoch": 5.0,
+  "eval_steps": 500,
+  "global_step": 5,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 1.0,
+      "eval_loss": 3.355001449584961,
+      "eval_runtime": 24.7973,
+      "eval_samples_per_second": 0.04,
+      "eval_steps_per_second": 0.04,
+      "step": 1
+    },
+    {
+      "epoch": 2.0,
+      "eval_loss": 2.4513022899627686,
+      "eval_runtime": 25.4968,
+      "eval_samples_per_second": 0.039,
+      "eval_steps_per_second": 0.039,
+      "step": 2
+    },
+    {
+      "epoch": 3.0,
+      "eval_loss": 1.864495873451233,
+      "eval_runtime": 24.1279,
+      "eval_samples_per_second": 0.041,
+      "eval_steps_per_second": 0.041,
+      "step": 3
+    },
+    {
+      "epoch": 4.0,
+      "eval_loss": 1.5252372026443481,
+      "eval_runtime": 25.4673,
+      "eval_samples_per_second": 0.039,
+      "eval_steps_per_second": 0.039,
+      "step": 4
+    }
+  ],
+  "logging_steps": 500,
+  "max_steps": 5,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 5,
+  "save_steps": 1000,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": true
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 1.69874915328e+16,
+  "train_batch_size": 2,
+  "trial_name": null,
+  "trial_params": null
+}

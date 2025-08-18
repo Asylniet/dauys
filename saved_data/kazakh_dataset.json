@@ -1,0 +1,17 @@
+[
+    {
+        "audio_file": "C:/Users/shama/PycharmProjects/PythonProject/Kaz/audio/Test1.wav",
+        "transcription": "Төке мынау хаттағы шы мынау не дұрыс па? Че то сертификаттардың несі осы уақытқа дейін 2028-ге дейін ба? Датасы бәрі дұрыс па? Просто алдыңдағылар басқаша еді ғой Вин-вин ішіндегінде осы декабірдің несіне дейін бар 12 дейін 2025-тің шегесіне дейін біреу бар деген сияқты сондай нелер бар еді ғой ішінде",
+        "duration": 25.014
+    },
+    {
+        "audio_file": "C:/Users/shama/PycharmProjects/PythonProject/Kaz/audio/Test2.wav",
+        "transcription": "Хорошо Төке только этот пожалуйста қалып қоймасыншы тағы осы үшін қайтадан Алматыға келіп жүрмейінші хахах",
+        "duration": 7.354
+    },
+    {
+        "audio_file": "C:/Users/shama/PycharmProjects/PythonProject/Kaz/audio/Test3.wav",
+        "transcription": "Төлеген документтер дайын болды жіберген кезде маған бір ауыз жаза салыңыз",
+        "duration": 5.018
+    }
+]

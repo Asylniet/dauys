@@ -1,0 +1,35 @@
+2025-07-30 11:17:13,345 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.190:5000
+2025-07-30 11:17:13,346 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-07-30 11:24:38,843 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.190:5000
+2025-07-30 11:24:38,843 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-07-30 11:24:40,899 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:24:40] "GET / HTTP/1.1" 200 -
+2025-07-30 11:24:40,997 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:24:40] "GET /static/styles.css HTTP/1.1" 200 -
+2025-07-30 11:24:41,295 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:24:41] "GET /list_models HTTP/1.1" 200 -
+2025-07-30 11:24:52,801 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:24:52] "POST /load_model HTTP/1.1" 200 -
+2025-07-30 11:28:44,705 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:28:44] "POST /process_audio HTTP/1.1" 200 -
+2025-07-30 11:28:44,766 - werkzeug - INFO - 192.168.8.236 - - [30/Jul/2025 11:28:44] "GET / HTTP/1.1" 200 -
+2025-07-30 11:28:45,095 - werkzeug - INFO - 192.168.8.236 - - [30/Jul/2025 11:28:45] "GET /static/styles.css HTTP/1.1" 200 -
+2025-07-30 11:28:46,168 - werkzeug - INFO - 192.168.8.236 - - [30/Jul/2025 11:28:46] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2025-07-30 11:28:46,205 - werkzeug - INFO - 192.168.8.236 - - [30/Jul/2025 11:28:46] "GET /list_models HTTP/1.1" 200 -
+2025-07-30 11:29:41,226 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:29:41] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2025-07-30 11:43:02,096 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.190:5000
+2025-07-30 11:43:02,096 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-07-30 11:43:05,088 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:43:05] "GET / HTTP/1.1" 200 -
+2025-07-30 11:43:05,256 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:43:05] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2025-07-30 11:43:05,454 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:43:05] "GET /list_models HTTP/1.1" 200 -
+2025-07-30 11:43:13,980 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:43:13] "POST /load_model HTTP/1.1" 200 -
+2025-07-30 11:46:44,804 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:46:44] "POST /process_audio HTTP/1.1" 200 -
+2025-07-30 11:53:20,672 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:53:20] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2025-07-30 11:57:55,163 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:57:55] "[35m[1mGET /aligment HTTP/1.1[0m" 500 -
+2025-07-30 11:57:58,783 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:57:58] "GET / HTTP/1.1" 200 -
+2025-07-30 11:57:58,902 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:57:58] "[36mGET /static/styles.css HTTP/1.1[0m" 304 -
+2025-07-30 11:57:59,055 - werkzeug - INFO - 192.168.8.190 - - [30/Jul/2025 11:57:59] "GET /list_models HTTP/1.1" 200 -

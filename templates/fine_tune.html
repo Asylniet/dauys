@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дообучение модели</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Дообучение модели</h1>
+
+        <!-- Загрузка тренировочных данных -->
+        <div class="upload-section">
+            <input type="file" id="trainingDataInput" accept=".json">
+            <button id="fineTuneButton" class="btn">Начать дообучение</button>
+        </div>
+
+        <!-- Индикатор прогресса -->
+        <div id="progressBar" style="display: none; margin: 20px 0;">
+            <div id="progress" style="width: 0; height: 20px; background: #007bff; text-align: center; color: white;"></div>
+        </div>
+
+        <!-- Сообщение об успешном завершении -->
+        <div id="message" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        const trainingDataInput = document.getElementById("trainingDataInput");
+        const fineTuneButton = document.getElementById("fineTuneButton");
+        const progressBar = document.getElementById("progressBar");
+        const progress = document.getElementById("progress");
+        const messageDiv = document.getElementById("message");
+
+        fineTuneButton.addEventListener("click", () => {
+            const file = trainingDataInput.files[0];
+            if (!file) {
+                alert("Пожалуйста, загрузите файл тренировочных данных.");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("training_data", file);
+
+            progressBar.style.display = "block";
+            progress.style.width = "0";
+
+            fetch("/fine_tune", { method: "POST", body: formData })
+                .then((res) => res.json())
+                .then((data) => {
+                    messageDiv.innerText = data.message;
+                    progress.style.width = "100%";
+                    progress.innerText = "Готово!";
+                })
+                .catch((error) => console.error("Ошибка дообучения:", error));
+
+            const interval = setInterval(() => {
+                fetch("/fine_tune_progress")
+                    .then((res) => res.json())
+                    .then((data) => {
+                        progress.style.width = data.progress + "%";
+                        progress.innerText = data.progress + "%";
+                        if (data.progress >= 100) clearInterval(interval);
+                    });
+            }, 500);
+        });
+    </script>
+</body>
+</html>

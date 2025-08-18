@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная транскрипция аудио</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://unpkg.com/wavesurfer.js@6.6.3/dist/wavesurfer.min.js"></script>
+    <style>
+        /* Добавленные стили */
+        .disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .waveform-region {
+            background: rgba(255, 165, 0, 0.3);
+            border-radius: 3px;
+        }
+        .model-loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0,0,0,.3);
+            border-radius: 50%;
+            border-top-color: #1d1d41;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="custom-menu">
+            <a href="/" class="active">Главная</a>
+            <a href="/train">Дообучение</a>
+        </nav>
+    </header>
+
+    <div class="container transcription_container">
+        <h1>🎙️ Интерактивная транскрипция</h1>
+
+        <div class="model-selection">
+            <div class="dropdown-group">
+                <label for="modelSelect">Модель транскрибации:</label>
+                <select id="modelSelect" class="dropdown"></select>
+                <button id="loadModel" class="btn">
+                    <span class="btn-text">Загрузить</span>
+                    <div class="model-loading" style="display: none;"></div>
+                </button>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <div class="file-input">
+                <input type="file" id="audioInput" accept="audio/*" hidden>
+                <label for="audioInput" class="btn">Выбрать аудиофайл</label>
+                <span id="fileName" class="file-name"></span>
+            </div>
+            <button id="processButton" class="btn" disabled>Обработать</button>
+        </div>
+
+        <div id="progressContainer" style="display: none;">
+            <div class="progress-info">
+                <span id="progressStatus">Инициализация...</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div id="progressBar">
+                <div id="progress"></div>
+            </div>
+        </div>
+
+        <div id="waveform" class="waveform-container"></div>
+
+        <div class="audio-controls">
+            <button id="playBtn" class="btn" disabled>▶️ Воспроизвести</button>
+            <button id="pauseBtn" class="btn" disabled>⏸ Пауза</button>
+            <button id="stopBtn" class="btn" disabled>⏹ Стоп</button>
+        </div>
+
+        <div class="results-section">
+            <div id="results" class="results"></div>
+            <div class="editor-box">
+                <textarea id="editText" class="text-area"
+                         placeholder="Редактируйте транскрипцию здесь..."
+                         spellcheck="false"></textarea>
+                <div class="editor-tools">
+                    <button id="saveButton" class="btn">💾 Сохранить</button>
+                    <button id="downloadButton" class="btn">📥 Скачать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация Wavesurfer
+        let wavesurfer = WaveSurfer.create({
+            container: '#waveform',
+            waveColor: '#1d1d41',
+            progressColor: '#ffa500',
+            cursorColor: '#ffa500',
+            height: 120,
+            responsive: true,
+            normalize: true,
+            partialRender: true,
+        });
+
+        // Состояние приложения
+        const state = {
+            currentAudio: null,
+            isProcessing: false,
+            modelLoading: false,
+            regions: []
+        };
+
+        // Элементы управления
+        const elements = {
+            audioInput: document.getElementById('audioInput'),
+            processButton: document.getElementById('processButton'),
+            saveButton: document.getElementById('saveButton'),
+            playBtn: document.getElementById('playBtn'),
+            pauseBtn: document.getElementById('pauseBtn'),
+            stopBtn: document.getElementById('stopBtn'),
+            modelSelect: document.getElementById('modelSelect'),
+            loadModel: document.getElementById('loadModel'),
+            progress: {
+                container: document.getElementById('progressContainer'),
+                bar: document.getElementById('progress'),
+                percent: document.getElementById('progressPercent'),
+                status: document.getElementById('progressStatus')
+            }
+        };
+
+        // Обработчики событий
+        initEventListeners();
+        loadModelsList();
+
+        function initEventListeners() {
+            // Выбор файла
+            elements.audioInput.addEventListener('change', handleFileSelect);
+
+            // Обработка аудио
+            elements.processButton.addEventListener('click', processAudio);
+
+            // Управление воспроизведением
+            elements.playBtn.addEventListener('click', () => wavesurfer.play());
+            elements.pauseBtn.addEventListener('click', () => wavesurfer.pause());
+            elements.stopBtn.addEventListener('click', () => {
+                wavesurfer.stop();
+                clearRegionsHighlight();
+            });
+
+            // Сохранение изменений
+            elements.saveButton.addEventListener('click', saveEdits);
+
+            // Загрузка модели
+            elements.loadModel.addEventListener('click', loadModel);
+
+            // Обновление интерфейса при воспроизведении
+            wavesurfer.on('play', () => {
+                elements.playBtn.disabled = true;
+                elements.pauseBtn.disabled = false;
+            });
+
+            wavesurfer.on('pause', () => {
+                elements.playBtn.disabled = false;
+                elements.pauseBtn.disabled = true;
+            });
+        }
+
+        async function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Валидация файла
+            if (!file.type.startsWith('audio/')) {
+                alert('Пожалуйста, выберите аудиофайл');
+                return;
+            }
+
+            if (file.size > 100 * 1024 * 1024) {
+                alert('Максимальный размер файла - 100 МБ');
+                return;
+            }
+
+            state.currentAudio = file;
+            elements.processButton.disabled = false;
+            document.getElementById('fileName').textContent = file.name;
+        }
+
+        async function processAudio() {
+            if (state.isProcessing) return;
+            state.isProcessing = true;
+
+            const formData = new FormData();
+            formData.append('audio', state.currentAudio);
+
+            try {
+                toggleProgress(true);
+                const response = await fetch('/process_audio', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error(await response.text());
+
+                const data = await response.json();
+                displayResults(data);
+                loadWaveform(state.currentAudio);
+
+            } catch (error) {
+                console.error('Ошибка обработки:', error);
+                alert(`Ошибка: ${error.message}`);
+            } finally {
+                state.isProcessing = false;
+                toggleProgress(false);
+            }
+        }
+
+        function displayResults(data) {
+            // Очистка предыдущих результатов
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('editText').value = data.transcription;
+
+            // Создание элементов для сегментов
+            data.segments.forEach((segment, index) => {
+                const div = document.createElement('div');
+                div.className = 'segment';
+                div.innerHTML = `
+                    <span class="time">${formatTime(segment.start)}-${formatTime(segment.end)}</span>
+                    <span class="text">${segment.text}</span>
+                `;
+                div.addEventListener('click', () => highlightSegment(index, segment));
+                document.getElementById('results').appendChild(div);
+            });
+
+            // Добавление регионов на волновую форму
+            state.regions = data.segments.map(segment =>
+                wavesurfer.addRegion({
+                    start: segment.start,
+                    end: segment.end,
+                    color: 'rgba(255, 165, 0, 0.3)',
+                    drag: false,
+                    resize: false
+                })
+            );
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function highlightSegment(index, segment) {
+            // Подсветка текста
+            document.querySelectorAll('.segment').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+            });
+
+            // Подсветка региона
+            wavesurfer.zoom(segment.end - segment.start);
+            wavesurfer.setTime(segment.start);
+            wavesurfer.play();
+        }
+
+        async function loadModelsList() {
+            try {
+                const response = await fetch('/list_models');
+                const data = await response.json();
+
+                elements.modelSelect.innerHTML = data.models
+                    .map(model => `<option value="${model}">${model}</option>`)
+                    .join('');
+
+            } catch (error) {
+                console.error('Ошибка загрузки моделей:', error);
+            }
+        }
+
+        async function loadModel() {
+            if (state.modelLoading) return;
+
+            const modelName = elements.modelSelect.value;
+            if (!modelName) return;
+
+            try {
+                state.modelLoading = true;
+                toggleModelLoading(true);
+
+                const response = await fetch('/load_model', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ model_name: modelName })
+                });
+
+                if (!response.ok) throw new Error(await response.text());
+                alert(`Модель ${modelName} успешно загружена!`);
+
+            } catch (error) {
+                alert(`Ошибка загрузки модели: ${error.message}`);
+            } finally {
+                state.modelLoading = false;
+                toggleModelLoading(false);
+            }
+        }
+
+        // Вспомогательные функции
+        function toggleProgress(show) {
+            elements.progress.container.style.display = show ? 'block' : 'none';
+        }
+
+        function toggleModelLoading(show) {
+            elements.loadModel.querySelector('.btn-text').style.display = show ? 'none' : 'inline';
+            elements.loadModel.querySelector('.model-loading').style.display = show ? 'inline-block' : 'none';
+            elements.loadModel.disabled = show;
+        }
+
+        function clearRegionsHighlight() {
+            state.regions.forEach(region => region.remove());
+            state.regions = [];
+        }
+
+        function loadWaveform(file) {
+            const url = URL.createObjectURL(file);
+            wavesurfer.load(url);
+
+            // Активировать элементы управления
+            ['playBtn', 'pauseBtn', 'stopBtn'].forEach(id => {
+                elements[id].disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,723 @@
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Preparing dataset...
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 3 records for fine-tuning.
+INFO:__main__:Starting training...
+ERROR:__main__:Error in fine-tuning: CUDA out of memory. Tried to allocate 90.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. Of the allocated memory 12.18 GiB is allocated by PyTorch, and 519.62 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 189, in main
+    trainer.train()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2123, in train
+    return inner_training_loop(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2481, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3579, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3633, in compute_loss
+    outputs = model(**inputs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\models\whisper\modeling_whisper.py", line 1792, in forward
+    loss = loss_fct(lm_logits.view(-1, self.config.vocab_size), labels.reshape(-1))
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\loss.py", line 1188, in forward
+    return F.cross_entropy(input, target, weight=self.weight,
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\functional.py", line 3104, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(input, target, weight, _Reduction.get_enum(reduction), ignore_index, label_smoothing)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 90.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. Of the allocated memory 12.18 GiB is allocated by PyTorch, and 519.62 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (4 examples). Consider adding more data for better fine-tuning.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 3 records for fine-tuning.
+INFO:__main__:Starting training...
+ERROR:__main__:Error in fine-tuning: CUDA out of memory. Tried to allocate 90.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. Of the allocated memory 12.18 GiB is allocated by PyTorch, and 519.62 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 193, in main
+    trainer.train()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2123, in train
+    return inner_training_loop(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2481, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3579, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3633, in compute_loss
+    outputs = model(**inputs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\models\whisper\modeling_whisper.py", line 1792, in forward
+    loss = loss_fct(lm_logits.view(-1, self.config.vocab_size), labels.reshape(-1))
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\loss.py", line 1188, in forward
+    return F.cross_entropy(input, target, weight=self.weight,
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\functional.py", line 3104, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(input, target, weight, _Reduction.get_enum(reduction), ignore_index, label_smoothing)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 90.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. Of the allocated memory 12.18 GiB is allocated by PyTorch, and 519.62 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: True
+WARNING:__main__:CUDA still detected despite disabling. Ensure CUDA_VISIBLE_DEVICES='' is set.
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (4 examples). Consider adding more data for better fine-tuning.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 3 records for fine-tuning.
+INFO:__main__:Starting training...
+ERROR:__main__:Error in fine-tuning: CUDA out of memory. Tried to allocate 90.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. Of the allocated memory 12.18 GiB is allocated by PyTorch, and 519.62 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 195, in main
+    trainer.train()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2123, in train
+    return inner_training_loop(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2481, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3579, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3633, in compute_loss
+    outputs = model(**inputs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\models\whisper\modeling_whisper.py", line 1792, in forward
+    loss = loss_fct(lm_logits.view(-1, self.config.vocab_size), labels.reshape(-1))
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\loss.py", line 1188, in forward
+    return F.cross_entropy(input, target, weight=self.weight,
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\functional.py", line 3104, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(input, target, weight, _Reduction.get_enum(reduction), ignore_index, label_smoothing)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 90.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. Of the allocated memory 12.18 GiB is allocated by PyTorch, and 519.62 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: True
+WARNING:__main__:CUDA detected despite disabling. Check environment setup.
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (4 examples). Consider adding more data for better fine-tuning.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 3 records for fine-tuning.
+INFO:__main__:Starting training...
+ERROR:__main__:Error in fine-tuning: CUDA out of memory. Tried to allocate 90.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. Of the allocated memory 12.11 GiB is allocated by PyTorch, and 528.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 199, in main
+    trainer.train()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2123, in train
+    return inner_training_loop(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2481, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3579, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3633, in compute_loss
+    outputs = model(**inputs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\models\whisper\modeling_whisper.py", line 1785, in forward
+    lm_logits = self.proj_out(outputs[0])
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\nn\modules\linear.py", line 117, in forward
+    return F.linear(input, self.weight, self.bias)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 90.00 MiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. Of the allocated memory 12.11 GiB is allocated by PyTorch, and 528.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: True
+WARNING:__main__:CUDA detected despite disabling. Check environment setup.
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (5 examples). Consider adding more data for better fine-tuning.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 4 records for fine-tuning.
+INFO:__main__:Starting training...
+ERROR:__main__:Error in fine-tuning: cuDNN error: CUDNN_STATUS_INTERNAL_ERROR
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 199, in main
+    trainer.train()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2123, in train
+    return inner_training_loop(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2481, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3612, in training_step
+    self.accelerator.backward(loss, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\accelerate\accelerator.py", line 2246, in backward
+    loss.backward(**kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\_tensor.py", line 521, in backward
+    torch.autograd.backward(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\autograd\__init__.py", line 289, in backward
+    _engine_run_backward(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\autograd\graph.py", line 769, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+RuntimeError: cuDNN error: CUDNN_STATUS_INTERNAL_ERROR
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: True
+WARNING:__main__:CUDA detected despite disabling. Check environment setup.
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (5 examples). Consider adding more data for better fine-tuning.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 4 records for fine-tuning.
+INFO:__main__:Starting training...
+ERROR:__main__:Error in fine-tuning: cuDNN error: CUDNN_STATUS_INTERNAL_ERROR
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 199, in main
+    trainer.train()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2123, in train
+    return inner_training_loop(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2481, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3612, in training_step
+    self.accelerator.backward(loss, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\accelerate\accelerator.py", line 2246, in backward
+    loss.backward(**kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\_tensor.py", line 521, in backward
+    torch.autograd.backward(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\autograd\__init__.py", line 289, in backward
+    _engine_run_backward(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\autograd\graph.py", line 769, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+RuntimeError: cuDNN error: CUDNN_STATUS_INTERNAL_ERROR
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: True
+WARNING:__main__:CUDA detected despite disabling. Check environment setup.
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (5 examples). Consider adding more data for better fine-tuning.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 4 records for fine-tuning.
+INFO:__main__:Starting training...
+ERROR:__main__:Error in fine-tuning: cuDNN error: CUDNN_STATUS_INTERNAL_ERROR
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 199, in main
+    trainer.train()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2123, in train
+    return inner_training_loop(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2481, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3612, in training_step
+    self.accelerator.backward(loss, **kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\accelerate\accelerator.py", line 2246, in backward
+    loss.backward(**kwargs)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\_tensor.py", line 521, in backward
+    torch.autograd.backward(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\autograd\__init__.py", line 289, in backward
+    _engine_run_backward(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\torch\autograd\graph.py", line 769, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+RuntimeError: cuDNN error: CUDNN_STATUS_INTERNAL_ERROR
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: False
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (5 examples). Consider adding more data.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 4 records for fine-tuning.
+INFO:__main__:Starting training...
+INFO:__main__:Step 1: {'loss': 0.7949, 'grad_norm': 75.23299407958984, 'learning_rate': 2.0000000000000003e-06, 'epoch': 1.0}
+INFO:__main__:Step 1: {'eval_loss': 0.7858461737632751, 'eval_runtime': 30.2595, 'eval_samples_per_second': 0.033, 'eval_steps_per_second': 0.033, 'epoch': 1.0}
+INFO:__main__:Step 2: {'loss': 0.7949, 'grad_norm': 75.23299407958984, 'learning_rate': 4.000000000000001e-06, 'epoch': 2.0}
+INFO:__main__:Step 2: {'eval_loss': 0.8402677774429321, 'eval_runtime': 34.9226, 'eval_samples_per_second': 0.029, 'eval_steps_per_second': 0.029, 'epoch': 2.0}
+INFO:__main__:Step 3: {'loss': 0.6941, 'grad_norm': 58.01066589355469, 'learning_rate': 6e-06, 'epoch': 3.0}
+INFO:__main__:Step 3: {'eval_loss': 1.033316969871521, 'eval_runtime': 28.261, 'eval_samples_per_second': 0.035, 'eval_steps_per_second': 0.035, 'epoch': 3.0}
+INFO:__main__:Step 4: {'loss': 0.5646, 'grad_norm': 47.56734848022461, 'learning_rate': 8.000000000000001e-06, 'epoch': 4.0}
+INFO:__main__:Step 4: {'eval_loss': 1.2336159944534302, 'eval_runtime': 31.0831, 'eval_samples_per_second': 0.032, 'eval_steps_per_second': 0.032, 'epoch': 4.0}
+INFO:__main__:Step 5: {'loss': 0.4699, 'grad_norm': 32.505455017089844, 'learning_rate': 0.0, 'epoch': 5.0}
+INFO:__main__:Step 5: {'eval_loss': 1.297816276550293, 'eval_runtime': 57.6645, 'eval_samples_per_second': 0.017, 'eval_steps_per_second': 0.017, 'epoch': 5.0}
+INFO:__main__:Step 5: {'train_runtime': 2532.5274, 'train_samples_per_second': 0.006, 'train_steps_per_second': 0.002, 'total_flos': 5.09624745984e+16, 'train_loss': 0.6636789083480835, 'epoch': 5.0}
+INFO:__main__:Saving fine-tuned model...
+INFO:__main__:Model successfully fine-tuned and saved as whisper_large_v3.2_kazakh_finetuned_20250728_132035
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: False
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (5 examples). Consider adding more data.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 4 records for fine-tuning.
+INFO:__main__:Starting training...
+INFO:__main__:Step 1: {'loss': 0.7949, 'grad_norm': 75.23299407958984, 'learning_rate': 2.0000000000000003e-06, 'epoch': 1.0}
+INFO:__main__:Step 1: {'eval_loss': 0.7858461737632751, 'eval_runtime': 24.9201, 'eval_samples_per_second': 0.04, 'eval_steps_per_second': 0.04, 'epoch': 1.0}
+INFO:__main__:Step 2: {'loss': 0.7949, 'grad_norm': 75.23299407958984, 'learning_rate': 4.000000000000001e-06, 'epoch': 2.0}
+INFO:__main__:Step 2: {'eval_loss': 0.8402677774429321, 'eval_runtime': 32.7607, 'eval_samples_per_second': 0.031, 'eval_steps_per_second': 0.031, 'epoch': 2.0}
+INFO:__main__:Step 3: {'loss': 0.6941, 'grad_norm': 58.01066589355469, 'learning_rate': 6e-06, 'epoch': 3.0}
+INFO:__main__:Step 3: {'eval_loss': 1.033316969871521, 'eval_runtime': 34.0227, 'eval_samples_per_second': 0.029, 'eval_steps_per_second': 0.029, 'epoch': 3.0}
+INFO:__main__:Step 4: {'loss': 0.5646, 'grad_norm': 47.56734848022461, 'learning_rate': 8.000000000000001e-06, 'epoch': 4.0}
+INFO:__main__:Step 4: {'eval_loss': 1.2336159944534302, 'eval_runtime': 25.6077, 'eval_samples_per_second': 0.039, 'eval_steps_per_second': 0.039, 'epoch': 4.0}
+INFO:__main__:Step 5: {'loss': 0.4699, 'grad_norm': 32.505455017089844, 'learning_rate': 0.0, 'epoch': 5.0}
+ERROR:__main__:Error in fine-tuning: 
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 189, in main
+    trainer.train()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2123, in train
+    return inner_training_loop(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2548, in _inner_training_loop
+    self._maybe_log_save_evaluate(tr_loss, grad_norm, model, trial, epoch, ignore_keys_for_eval)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3007, in _maybe_log_save_evaluate
+    self._save_checkpoint(model, trial, metrics=metrics)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3097, in _save_checkpoint
+    self.save_model(output_dir, _internal_call=True)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3730, in save_model
+    self._save(output_dir)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3834, in _save
+    self.model.save_pretrained(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\modeling_utils.py", line 3029, in save_pretrained
+    safe_save_file(shard, os.path.join(save_directory, shard_file), metadata={"format": "pt"})
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\safetensors\torch.py", line 286, in save_file
+    serialize_file(_flatten(tensors), filename, metadata=metadata)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\safetensors\torch.py", line 496, in _flatten
+    return {
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\safetensors\torch.py", line 500, in <dictcomp>
+    "data": _tobytes(v, k),
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\safetensors\torch.py", line 460, in _tobytes
+    return data.tobytes()
+MemoryError
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: False
+INFO:__main__:PyTorch version: 2.3.1+cpu
+INFO:__main__:Loading model from .\models\Turbo...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (5 examples). Consider adding more data.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 4 records for fine-tuning.
+INFO:__main__:Starting training...
+INFO:__main__:Step 1: {'loss': 0.5773, 'grad_norm': 202.5240020751953, 'learning_rate': 2.0000000000000003e-06, 'epoch': 1.0}
+INFO:__main__:Step 1: {'eval_loss': 1.2508714199066162, 'eval_runtime': 10.6821, 'eval_samples_per_second': 0.094, 'eval_steps_per_second': 0.094, 'epoch': 1.0}
+INFO:__main__:Step 2: {'loss': 0.5773, 'grad_norm': 202.5240020751953, 'learning_rate': 4.000000000000001e-06, 'epoch': 2.0}
+INFO:__main__:Step 2: {'eval_loss': 1.2170323133468628, 'eval_runtime': 9.9911, 'eval_samples_per_second': 0.1, 'eval_steps_per_second': 0.1, 'epoch': 2.0}
+INFO:__main__:Step 3: {'loss': 0.4716, 'grad_norm': 106.953369140625, 'learning_rate': 6e-06, 'epoch': 3.0}
+INFO:__main__:Step 3: {'eval_loss': 1.2553986310958862, 'eval_runtime': 9.6581, 'eval_samples_per_second': 0.104, 'eval_steps_per_second': 0.104, 'epoch': 3.0}
+INFO:__main__:Step 4: {'loss': 0.3939, 'grad_norm': 148.63966369628906, 'learning_rate': 8.000000000000001e-06, 'epoch': 4.0}
+INFO:__main__:Step 4: {'eval_loss': 1.380155324935913, 'eval_runtime': 10.0528, 'eval_samples_per_second': 0.099, 'eval_steps_per_second': 0.099, 'epoch': 4.0}
+INFO:__main__:Step 5: {'loss': 0.3261, 'grad_norm': 60.807918548583984, 'learning_rate': 0.0, 'epoch': 5.0}
+INFO:__main__:Step 5: {'eval_loss': 1.32074773311615, 'eval_runtime': 9.853, 'eval_samples_per_second': 0.101, 'eval_steps_per_second': 0.101, 'epoch': 5.0}
+INFO:__main__:Step 5: {'train_runtime': 958.5691, 'train_samples_per_second': 0.016, 'train_steps_per_second': 0.005, 'total_flos': 2.55742672896e+16, 'train_loss': 0.46923473477363586, 'epoch': 5.0}
+INFO:__main__:Saving fine-tuned model...
+INFO:__main__:Saving model to .\models\whisper_large_v3.2_kazakh_finetuned_20250728_155109...
+INFO:__main__:Model saved successfully to .\models\whisper_large_v3.2_kazakh_finetuned_20250728_155109
+INFO:__main__:Model successfully fine-tuned and saved as whisper_large_v3.2_kazakh_finetuned_20250728_155109
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: False
+INFO:__main__:PyTorch version: 2.3.1+cpu
+INFO:__main__:Loading model from .\models\Turbo...
+INFO:__main__:Preparing dataset...
+WARNING:__main__:Dataset is small (6 examples). Consider adding more data.
+INFO:__main__:Preparing dataset...
+INFO:__main__:Found 5 records for fine-tuning.
+INFO:__main__:Starting training...
+INFO:__main__:Step 1: {'loss': 0.6555, 'grad_norm': 229.51107788085938, 'learning_rate': 2.0000000000000003e-06, 'epoch': 1.0}
+INFO:__main__:Step 1: {'eval_loss': 4.448912620544434, 'eval_runtime': 9.4856, 'eval_samples_per_second': 0.105, 'eval_steps_per_second': 0.105, 'epoch': 1.0}
+INFO:__main__:Step 2: {'loss': 0.6555, 'grad_norm': 229.51107788085938, 'learning_rate': 4.000000000000001e-06, 'epoch': 2.0}
+INFO:__main__:Step 2: {'eval_loss': 4.272824287414551, 'eval_runtime': 9.3143, 'eval_samples_per_second': 0.107, 'eval_steps_per_second': 0.107, 'epoch': 2.0}
+INFO:__main__:Step 3: {'loss': 0.5383, 'grad_norm': 122.04690551757812, 'learning_rate': 6e-06, 'epoch': 3.0}
+INFO:__main__:Step 3: {'eval_loss': 4.05987548828125, 'eval_runtime': 9.1875, 'eval_samples_per_second': 0.109, 'eval_steps_per_second': 0.109, 'epoch': 3.0}
+INFO:__main__:Step 4: {'loss': 0.4603, 'grad_norm': 87.08878326416016, 'learning_rate': 8.000000000000001e-06, 'epoch': 4.0}
+INFO:__main__:Step 4: {'eval_loss': 3.9646341800689697, 'eval_runtime': 9.5061, 'eval_samples_per_second': 0.105, 'eval_steps_per_second': 0.105, 'epoch': 4.0}
+INFO:__main__:Step 5: {'loss': 0.3726, 'grad_norm': 63.922237396240234, 'learning_rate': 0.0, 'epoch': 5.0}
+INFO:__main__:Step 5: {'eval_loss': 4.003327369689941, 'eval_runtime': 9.1622, 'eval_samples_per_second': 0.109, 'eval_steps_per_second': 0.109, 'epoch': 5.0}
+INFO:__main__:Step 5: {'train_runtime': 960.2658, 'train_samples_per_second': 0.021, 'train_steps_per_second': 0.005, 'total_flos': 3.40990230528e+16, 'train_loss': 0.536453127861023, 'epoch': 5.0}
+INFO:__main__:Saving fine-tuned model...
+INFO:__main__:Saving model to .\models\whisper_large_v3.2_kazakh_finetuned_20250728_181035...
+INFO:__main__:Model saved successfully to .\models\whisper_large_v3.2_kazakh_finetuned_20250728_181035
+INFO:__main__:Model successfully fine-tuned and saved as whisper_large_v3.2_kazakh_finetuned_20250728_181035
+INFO:__main__:Starting fine-tuning test on CPU...
+INFO:__main__:CUDA available: False
+INFO:__main__:PyTorch version: 2.3.1+cpu
+INFO:__main__:Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+INFO:__main__:Testing base model before fine-tuning...
+INFO:__main__:Testing model on uploaded_audio\19681-darkhan-juzz-uide [vocals].wav...
+INFO:__main__:Testing model on uploaded_audio\audio_2025-07-09_16-30-09.ogg...
+INFO:__main__:Testing model on uploaded_audio\kajjrat-nurtas-njusha-almaty-tunderi [vocals].mp3...
+ERROR:__main__:Error in fine-tuning: list indices must be integers or slices, not str
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 151, in main
+    if os.path.exists(item["audio_file"]):
+TypeError: list indices must be integers or slices, not str
+2025-07-29 11:54:32,813 - INFO - Starting fine-tuning test on CPU...
+2025-07-29 11:54:32,814 - INFO - CUDA available: False
+2025-07-29 11:54:32,814 - INFO - PyTorch version: 2.3.1+cpu
+2025-07-29 11:54:32,897 - INFO - Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+2025-07-29 11:54:33,806 - INFO - Testing base model before fine-tuning...
+2025-07-29 11:54:33,808 - INFO - Testing model on uploaded_audio\19681-darkhan-juzz-uide [vocals].wav...
+2025-07-29 11:55:47,539 - INFO - Transcription:  Ағыңыздың айлатыңы көдің месін бәрі қопшыптың төтіңі болу кергеді менің мен бір күні болса жөргенің де бір көлі ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұ ұ ұы ұ ұ ұ ұ ұ ұ ұ ұ ұ ұ ұ
+2025-07-29 11:55:47,542 - INFO - Reference: Мамырдың айлы түні
+Кеудеме сіңді көк шөптің түтіні
+Болу керек еді менімен бір күні
+Бұл сәт
+Жүргенімде бір күліп
+Күйдіріп алма колыңды
+Ыстық болады жүрек ұмытпасан жолыңды
+Айналаң зұлымды
+Бірақ көрсетпе жүзіңді мұңды
+Біле
+2025-07-29 11:55:47,547 - INFO - Testing model on uploaded_audio\audio_2025-07-09_16-30-09.ogg...
+2025-07-29 11:56:00,429 - INFO - Transcription:  Сәлеметіңіпі мен дауысым қала естіптің.
+2025-07-29 11:56:00,429 - INFO - Reference: Сәлеметсіз бе, менің даусым қалай естіліп тұр.
+2025-07-29 11:56:00,431 - INFO - Testing model on uploaded_audio\kajjrat-nurtas-njusha-almaty-tunderi [vocals].mp3...
+2025-07-29 11:57:04,044 - INFO - Transcription:  Ажарлы өрің соду жаным бір қөрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрығ�� ғі ұрың ұрығі ұрі ұ ұ
+2025-07-29 11:57:04,044 - INFO - Reference: Ажарлы көркің сұлу жаным.
+Бір көріп ұнап қалдың.
+Жүрегім сезген жылу барын.
+Бір көріп сыр ақтардым.
+
+Тайдырды жүзің ұяң жаным.
+Қолымда дірілдедің.
+Алматының түнін қиялдадым.
+Бақытты күнім едің.
+
+Припев:
+Алматының түндері-ай.
+Алатаудын салкын самалындай.
+Алматының түндері-ай.
+Уйкымды урлап сен алатындай.
+
+Ласкают воспоминания
+Любви далекой моей,
+И сердце греется тайной
+Алматинских ночей.
+
+Ты был моим откровением,
+Творцом нечаянных грёз.
+Твоим была отражением я,
+Когда летели до звёзд!
+
+Припев:
+Алматының түндері-ай.
+Алатаудын салкын самалындай.
+Алматының түндері-ай.
+Уйкымды урлап сен алатындай.
+2025-07-29 11:57:04,046 - ERROR - Error in fine-tuning: 'list' object has no attribute 'get'
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 154, in main
+    audio_path = item.get("audio_file", "")
+AttributeError: 'list' object has no attribute 'get'
+2025-07-29 12:26:57,739 - INFO - Starting fine-tuning test on CPU...
+2025-07-29 12:26:57,739 - INFO - CUDA available: False
+2025-07-29 12:26:57,739 - INFO - PyTorch version: 2.3.1+cpu
+2025-07-29 12:26:57,824 - INFO - Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+2025-07-29 12:26:58,692 - INFO - Testing base model before fine-tuning...
+2025-07-29 12:26:58,693 - INFO - Testing model on uploaded_audio\19681-darkhan-juzz-uide [vocals].wav...
+2025-07-29 12:28:08,638 - INFO - Transcription:  Ағыңыздың айлатыңы көдің месін бәрі қопшыптың төтіңі болу кергеді менің мен бір күні болса жөргенің де бір көлі ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұ ұ ұы ұ ұ ұ ұ ұ ұ ұ ұ ұ ұ ұ
+2025-07-29 12:28:08,639 - INFO - Reference: Мамырдың айлы түні
+Кеудеме сіңді көк шөптің түтіні
+Болу керек еді менімен бір күні
+Бұл сәт
+Жүргенімде бір күліп
+Күйдіріп алма колыңды
+Ыстық болады жүрек ұмытпасан жолыңды
+Айналаң зұлымды
+Бірақ көрсетпе жүзіңді мұңды
+Біле
+2025-07-29 12:28:08,642 - INFO - Testing model on uploaded_audio\audio_2025-07-09_16-30-09.ogg...
+2025-07-29 12:28:22,081 - INFO - Transcription:  Сәлеметіңіпі мен дауысым қала естіптің.
+2025-07-29 12:28:22,082 - INFO - Reference: Сәлеметсіз бе, менің даусым қалай естіліп тұр.
+2025-07-29 12:28:22,083 - INFO - Testing model on uploaded_audio\kajjrat-nurtas-njusha-almaty-tunderi [vocals].mp3...
+2025-07-29 12:29:26,433 - INFO - Transcription:  Ажарлы өрің соду жаным бір қөрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрығ�� ғі ұрың ұрығі ұрі ұ ұ
+2025-07-29 12:29:26,433 - INFO - Reference: Ажарлы көркің сұлу жаным.
+Бір көріп ұнап қалдың.
+Жүрегім сезген жылу барын.
+Бір көріп сыр ақтардым.
+
+Тайдырды жүзің ұяң жаным.
+Қолымда дірілдедің.
+Алматының түнін қиялдадым.
+Бақытты күнім едің.
+
+Припев:
+Алматының түндері-ай.
+Алатаудын салкын самалындай.
+Алматының түндері-ай.
+Уйкымды урлап сен алатындай.
+
+Ласкают воспоминания
+Любви далекой моей,
+И сердце греется тайной
+Алматинских ночей.
+
+Ты был моим откровением,
+Творцом нечаянных грёз.
+Твоим была отражением я,
+Когда летели до звёзд!
+
+Припев:
+Алматының түндері-ай.
+Алатаудын салкын самалындай.
+Алматының түндері-ай.
+Уйкымды урлап сен алатындай.
+2025-07-29 12:29:26,436 - INFO - Testing model on C:/Users/shama/PycharmProjects/PythonProject/Kaz/audio\Test1.wav...
+2025-07-29 12:29:56,570 - INFO - Transcription:  Төке қаттағышы әі не дұрыс па? Че то сертификаттардың несі осы уақытқа дейін 2028-ге дейін ба? Датасы бәрі дұрыс па? Просто алдыңдағылар басқаша еді ғой Вин-вин ішіндегінде осы декабірдің несіне дейін бар 12 дейін 2025-тің шегесіне дейін біреу бар деген сияқты сондай нелер бар еді ғой ішінде
+2025-07-29 12:29:56,570 - INFO - Reference: Төке мынау хаттағы шы мынау не дұрыс па? Че то сертификаттардың несі осы уақытқа дейін 2028-ге дейін ба? Датасы бәрі дұрыс па? Просто алдыңдағылар басқаша еді ғой Вин-вин ішіндегінде осы декабірдің несіне дейін бар 12 дейін 2025-тің шегесіне дейін біреу бар деген сияқты сондай нелер бар еді ғой ішінде
+2025-07-29 12:29:56,570 - INFO - Testing model on C:/Users/shama/PycharmProjects/PythonProject/Kaz/audio\Test2.wav...
+2025-07-29 12:30:12,216 - INFO - Transcription:  Хорошо, Төке только этот пожалуйста қалып қоймасыншы тағы осы үшін қайтадан Алматыға келіп жүрмейінші хахах
+2025-07-29 12:30:12,216 - INFO - Reference: Хорошо Төке только этот пожалуйста қалып қоймасыншы тағы осы үшін қайтадан Алматыға келіп жүрмейінші хахах
+2025-07-29 12:30:12,216 - INFO - Testing model on C:/Users/shama/PycharmProjects/PythonProject/Kaz/audio\Test3.wav...
+2025-07-29 12:30:25,494 - INFO - Transcription:  Төлеген документтер дайын болды жіберген кезде маған бір ауыз жаза салыңыз.
+2025-07-29 12:30:25,494 - INFO - Reference: Төлеген документтер дайын болды жіберген кезде маған бір ауыз жаза салыңыз
+2025-07-29 12:30:25,496 - INFO - Testing model on uploaded_audio\Test5.wav...
+2025-07-29 12:31:28,397 - INFO - Transcription:  Төріңен қаларыңызылы ұшыңызіңіне бағы бізде қайтаді әтіңі қаларыңызі әтіңі қаларыңызі әтіңі қаларыңызі әтіңі қаларыңызі әтіңі қаларыңызі әтіңі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңі қаларыңі қаларыңі қаларыңі қаларың қаларыұ�� ң ұ� ұх ұ ұх ұ
+2025-07-29 12:31:28,398 - INFO - Reference: Төреген халдарың золы науру шин не не ваше ааа бізде проекты офистеген бартоң субы за на коврой пағы иди деген бар сома жа қазы осады қастяу қанжуастады кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ғ��рі ң ғ�рі ғі ғі ғі ұрі ғі ғі ұрі ғі ғі ұ ғі ұ ғі ұ ғі ұ ғі �
+2025-07-29 12:31:28,399 - INFO - Testing model on uploaded_audio\Ирина Кайратовна - Чина-vocals.mp3...
+2025-07-29 12:32:33,509 - INFO - Transcription:  Сәмі өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұт
+2025-07-29 12:32:33,509 - INFO - Reference: Самый настоящий, уровень с ума сводящий
+Запах тащит, дальше он решает всё
+Как поселок городского типа в этом весь я
+Моя Азия качает мир, про батыра этот рассказ
+Нас было трое, любое под силу
+Как тебе такое Маск Илон?
+Есть жила узнать кто такой Чина?
+Даже капучино пахнет как мужчина
+Даже Аль Пачино хочет быть как Чина
+Чина-машина, Чина Чина Чина
+Чина - молодчина, Чина, не молчи на
+Чина, ты есть причина пахнуть как мужчина
+Чина братан в шапане
+Круто пахнет на коне
+У него огромный план
+Чина братан Чингисхан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Короче, Чинаны білсең болды
+Құлақ салып тында Чина братандарыңды
+Бәрін білетін ағаларым аман бол
+Иісіне оның қыздар жатып алғандай
+Қалғаны и так таниды Чина братанды
+Бәрі сыйлайды оны, бүкіл қалада
+Нағыз жігіт деп осыны айт
+Енді, Иісіне сай - оның астына тай керек
+Исіне сай, астына тай
+Уайымдамаймын, аузыма май
+Исіне сай, астына тай
+Уайымдамаймын, аузыма май
+Чина братан в шапане
+Круто пахнет на коне
+У него огромный план
+Чина братан Чингисхан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Чина братан очень сильно дерзкий
+Даже если MMA боец ты, жестко останешь
+Чина братан автор легендарной песни
+Говорил он как то что однажды хайпанешь
+Чина братан, оу, Чина братан, уау
+Чина братан Лю, Чина братан Кунг Лао
+Алып шығады любой проблемадан
+Сондықтан денеңді қозға
+Там, здесь көз тимесін
+Братишка саған айтар кеңесім
+Уверенно жүремін десең
+Иісіне сай, астына тай
+Мен жүретін жерде ice
+Иіс десе жағам old spice
+Түсіндің ба братишка мені
+Это моя фишка в полной мере
+Чина братан в шапане
+Круто пахнет на коне
+У него огромный план
+Чина братан Чингисхан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+2025-07-29 12:32:33,514 - INFO - Preparing dataset...
+2025-07-29 12:32:33,514 - WARNING - Dataset is small (6 examples). Need 10–100 examples for better fine-tuning.
+2025-07-29 12:32:33,519 - INFO - Preparing dataset...
+2025-07-29 12:32:34,910 - INFO - Found 8 records for fine-tuning.
+2025-07-29 12:32:37,012 - INFO - Starting training...
+2025-07-29 12:38:31,162 - INFO - Step 1: {'loss': 1.2484, 'grad_norm': 105.84847259521484, 'learning_rate': 1e-05, 'epoch': 1.0}
+2025-07-29 12:39:06,186 - INFO - Step 1: {'eval_loss': 0.21165192127227783, 'eval_runtime': 34.9308, 'eval_samples_per_second': 0.057, 'eval_steps_per_second': 0.029, 'epoch': 1.0}
+2025-07-29 12:45:35,170 - INFO - Starting fine-tuning test on CPU...
+2025-07-29 12:45:35,170 - INFO - CUDA available: False
+2025-07-29 12:45:35,170 - INFO - PyTorch version: 2.3.1+cpu
+2025-07-29 12:45:35,257 - INFO - Loading model from .\models\fine_tuned_whisper_large_v3.2_kazakh...
+2025-07-29 12:45:36,337 - INFO - Testing base model before fine-tuning...
+2025-07-29 12:45:36,339 - INFO - Testing model on uploaded_audio\19681-darkhan-juzz-uide [vocals].wav...
+2025-07-29 12:47:06,122 - INFO - Transcription:  Ағыңыздың айлатыңы көдің месін бәрі қопшыптың төтіңі болу кергеді менің мен бір күні болса жөргенің де бір көлі ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұы ұ ұ ұы ұ ұ ұ ұ ұ ұ ұ ұ ұ ұ ұ
+2025-07-29 12:47:06,122 - INFO - Reference: Мамырдың айлы түні
+Кеудеме сіңді көк шөптің түтіні
+Болу керек еді менімен бір күні
+Бұл сәт
+Жүргенімде бір күліп
+Күйдіріп алма колыңды
+Ыстық болады жүрек ұмытпасан жолыңды
+Айналаң зұлымды
+Бірақ көрсетпе жүзіңді мұңды
+Біле
+2025-07-29 12:47:06,124 - INFO - Testing model on uploaded_audio\audio_2025-07-09_16-30-09.ogg...
+2025-07-29 12:47:18,610 - INFO - Transcription:  Сәлеметіңіпі мен дауысым қала естіптің.
+2025-07-29 12:47:18,610 - INFO - Reference: Сәлеметсіз бе, менің даусым қалай естіліп тұр.
+2025-07-29 12:47:18,611 - INFO - Testing model on uploaded_audio\kajjrat-nurtas-njusha-almaty-tunderi [vocals].mp3...
+2025-07-29 12:48:21,698 - INFO - Transcription:  Ажарлы өрің соду жаным бір қөрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі өрі ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрың ұрығ�� ғі ұрың ұрығі ұрі ұ ұ
+2025-07-29 12:48:21,698 - INFO - Reference: Ажарлы көркің сұлу жаным.
+Бір көріп ұнап қалдың.
+Жүрегім сезген жылу барын.
+Бір көріп сыр ақтардым.
+
+Тайдырды жүзің ұяң жаным.
+Қолымда дірілдедің.
+Алматының түнін қиялдадым.
+Бақытты күнім едің.
+
+Припев:
+Алматының түндері-ай.
+Алатаудын салкын самалындай.
+Алматының түндері-ай.
+Уйкымды урлап сен алатындай.
+
+Ласкают воспоминания
+Любви далекой моей,
+И сердце греется тайной
+Алматинских ночей.
+
+Ты был моим откровением,
+Творцом нечаянных грёз.
+Твоим была отражением я,
+Когда летели до звёзд!
+
+Припев:
+Алматының түндері-ай.
+Алатаудын салкын самалындай.
+Алматының түндері-ай.
+Уйкымды урлап сен алатындай.
+2025-07-29 12:48:21,702 - INFO - Testing model on C:/Users/shama/PycharmProjects/PythonProject/Kaz/audio\Test1.wav...
+2025-07-29 12:48:51,289 - INFO - Transcription:  Төке қаттағышы әі не дұрыс па? Че то сертификаттардың несі осы уақытқа дейін 2028-ге дейін ба? Датасы бәрі дұрыс па? Просто алдыңдағылар басқаша еді ғой Вин-вин ішіндегінде осы декабірдің несіне дейін бар 12 дейін 2025-тің шегесіне дейін біреу бар деген сияқты сондай нелер бар еді ғой ішінде
+2025-07-29 12:48:51,289 - INFO - Reference: Төке мынау хаттағы шы мынау не дұрыс па? Че то сертификаттардың несі осы уақытқа дейін 2028-ге дейін ба? Датасы бәрі дұрыс па? Просто алдыңдағылар басқаша еді ғой Вин-вин ішіндегінде осы декабірдің несіне дейін бар 12 дейін 2025-тің шегесіне дейін біреу бар деген сияқты сондай нелер бар еді ғой ішінде
+2025-07-29 12:48:51,289 - INFO - Testing model on C:/Users/shama/PycharmProjects/PythonProject/Kaz/audio\Test2.wav...
+2025-07-29 12:49:07,051 - INFO - Transcription:  Хорошо, Төке только этот пожалуйста қалып қоймасыншы тағы осы үшін қайтадан Алматыға келіп жүрмейінші хахах
+2025-07-29 12:49:07,051 - INFO - Reference: Хорошо Төке только этот пожалуйста қалып қоймасыншы тағы осы үшін қайтадан Алматыға келіп жүрмейінші хахах
+2025-07-29 12:49:07,051 - INFO - Testing model on C:/Users/shama/PycharmProjects/PythonProject/Kaz/audio\Test3.wav...
+2025-07-29 12:49:20,674 - INFO - Transcription:  Төлеген документтер дайын болды жіберген кезде маған бір ауыз жаза салыңыз.
+2025-07-29 12:49:20,674 - INFO - Reference: Төлеген документтер дайын болды жіберген кезде маған бір ауыз жаза салыңыз
+2025-07-29 12:49:20,675 - INFO - Testing model on uploaded_audio\Test5.wav...
+2025-07-29 12:50:22,762 - INFO - Transcription:  Төріңен қаларыңызылы ұшыңызіңіне бағы бізде қайтаді әтіңі қаларыңызі әтіңі қаларыңызі әтіңі қаларыңызі әтіңі қаларыңызі әтіңі қаларыңызі әтіңі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңызі қаларыңі қаларыңі қаларыңі қаларыңі қаларың қаларыұ�� ң ұ� ұх ұ ұх ұ
+2025-07-29 12:50:22,762 - INFO - Reference: Төреген халдарың золы науру шин не не ваше ааа бізде проекты офистеген бартоң субы за на коврой пағы иди деген бар сома жа қазы осады қастяу қанжуастады кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы кы ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ң ғ��рі ң ғ�рі ғі ғі ғі ұрі ғі ғі ұрі ғі ғі ұ ғі ұ ғі ұ ғі ұ ғі �
+2025-07-29 12:50:22,764 - INFO - Testing model on uploaded_audio\Ирина Кайратовна - Чина-vocals.mp3...
+2025-07-29 12:51:25,004 - INFO - Transcription:  Сәмі өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті өті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұті ұт
+2025-07-29 12:51:25,004 - INFO - Reference: Самый настоящий, уровень с ума сводящий
+Запах тащит, дальше он решает всё
+Как поселок городского типа в этом весь я
+Моя Азия качает мир, про батыра этот рассказ
+Нас было трое, любое под силу
+Как тебе такое Маск Илон?
+Есть жила узнать кто такой Чина?
+Даже капучино пахнет как мужчина
+Даже Аль Пачино хочет быть как Чина
+Чина-машина, Чина Чина Чина
+Чина - молодчина, Чина, не молчи на
+Чина, ты есть причина пахнуть как мужчина
+Чина братан в шапане
+Круто пахнет на коне
+У него огромный план
+Чина братан Чингисхан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Короче, Чинаны білсең болды
+Құлақ салып тында Чина братандарыңды
+Бәрін білетін ағаларым аман бол
+Иісіне оның қыздар жатып алғандай
+Қалғаны и так таниды Чина братанды
+Бәрі сыйлайды оны, бүкіл қалада
+Нағыз жігіт деп осыны айт
+Енді, Иісіне сай - оның астына тай керек
+Исіне сай, астына тай
+Уайымдамаймын, аузыма май
+Исіне сай, астына тай
+Уайымдамаймын, аузыма май
+Чина братан в шапане
+Круто пахнет на коне
+У него огромный план
+Чина братан Чингисхан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Чина братан очень сильно дерзкий
+Даже если MMA боец ты, жестко останешь
+Чина братан автор легендарной песни
+Говорил он как то что однажды хайпанешь
+Чина братан, оу, Чина братан, уау
+Чина братан Лю, Чина братан Кунг Лао
+Алып шығады любой проблемадан
+Сондықтан денеңді қозға
+Там, здесь көз тимесін
+Братишка саған айтар кеңесім
+Уверенно жүремін десең
+Иісіне сай, астына тай
+Мен жүретін жерде ice
+Иіс десе жағам old spice
+Түсіндің ба братишка мені
+Это моя фишка в полной мере
+Чина братан в шапане
+Круто пахнет на коне
+У него огромный план
+Чина братан Чингисхан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+Сендер қанағаттандырылмағандықтарыңыздан
+2025-07-29 12:51:25,009 - INFO - Preparing dataset...
+2025-07-29 12:51:25,009 - WARNING - Dataset is small (6 examples). Need 10–100 examples for better fine-tuning.
+2025-07-29 12:51:25,010 - INFO - Preparing dataset...
+2025-07-29 12:51:25,950 - INFO - Found 8 records for fine-tuning.
+2025-07-29 12:51:28,345 - INFO - Starting training...
+2025-07-29 12:57:25,319 - INFO - Step 1: {'loss': 1.2484, 'grad_norm': 105.84847259521484, 'learning_rate': 1e-05, 'epoch': 1.0}
+2025-07-29 12:58:00,419 - INFO - Step 1: {'eval_loss': 0.21165192127227783, 'eval_runtime': 35.0091, 'eval_samples_per_second': 0.057, 'eval_steps_per_second': 0.029, 'epoch': 1.0}
+2025-07-29 13:06:14,546 - INFO - Step 2: {'loss': 1.2484, 'grad_norm': 105.84847259521484, 'learning_rate': 2e-05, 'epoch': 2.0}
+2025-07-29 13:06:51,214 - INFO - Step 2: {'eval_loss': 0.21222807466983795, 'eval_runtime': 36.5594, 'eval_samples_per_second': 0.055, 'eval_steps_per_second': 0.027, 'epoch': 2.0}
+2025-07-29 13:13:40,740 - INFO - Step 3: {'loss': 0.455, 'grad_norm': 44.593589782714844, 'learning_rate': 1.7500000000000002e-05, 'epoch': 2.6666666666666665}
+2025-07-29 13:16:37,744 - INFO - Step 4: {'loss': 0.3735, 'grad_norm': 33.97121047973633, 'learning_rate': 1.5000000000000002e-05, 'epoch': 3.0}
+2025-07-29 13:17:13,549 - INFO - Step 4: {'eval_loss': 0.22482101619243622, 'eval_runtime': 35.6652, 'eval_samples_per_second': 0.056, 'eval_steps_per_second': 0.028, 'epoch': 3.0}
+2025-07-29 13:25:47,217 - INFO - Step 5: {'loss': 0.5958, 'grad_norm': 40.27405548095703, 'learning_rate': 1.25e-05, 'epoch': 4.0}
+2025-07-29 13:26:21,160 - INFO - Step 5: {'eval_loss': 0.2051510512828827, 'eval_runtime': 33.8081, 'eval_samples_per_second': 0.059, 'eval_steps_per_second': 0.03, 'epoch': 4.0}
+2025-07-29 13:34:34,343 - INFO - Step 6: {'loss': 0.5066, 'grad_norm': 27.746658325195312, 'learning_rate': 1e-05, 'epoch': 5.0}
+2025-07-29 13:35:09,954 - INFO - Step 6: {'eval_loss': 0.19353649020195007, 'eval_runtime': 35.4255, 'eval_samples_per_second': 0.056, 'eval_steps_per_second': 0.028, 'epoch': 5.0}
+2025-07-29 13:40:36,686 - INFO - Step 7: {'loss': 0.1723, 'grad_norm': 12.000443458557129, 'learning_rate': 7.500000000000001e-06, 'epoch': 5.333333333333333}
+2025-07-29 13:44:48,324 - INFO - Step 8: {'loss': 0.2656, 'grad_norm': 18.78787612915039, 'learning_rate': 5e-06, 'epoch': 6.0}
+2025-07-29 13:45:24,169 - INFO - Step 8: {'eval_loss': 0.1811671406030655, 'eval_runtime': 35.6759, 'eval_samples_per_second': 0.056, 'eval_steps_per_second': 0.028, 'epoch': 6.0}
+2025-07-29 13:54:37,401 - INFO - Step 9: {'loss': 0.3851, 'grad_norm': 21.546720504760742, 'learning_rate': 2.5e-06, 'epoch': 7.0}
+2025-07-29 13:55:14,956 - INFO - Step 9: {'eval_loss': 0.17889045178890228, 'eval_runtime': 37.4088, 'eval_samples_per_second': 0.053, 'eval_steps_per_second': 0.027, 'epoch': 7.0}
+2025-07-29 14:04:16,833 - INFO - Step 10: {'loss': 0.3647, 'grad_norm': 20.60186004638672, 'learning_rate': 0.0, 'epoch': 8.0}
+2025-07-29 14:04:42,433 - ERROR - Error in fine-tuning: 
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\TestWav.py", line 234, in main
+    trainer.train()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2123, in train
+    return inner_training_loop(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 2548, in _inner_training_loop
+    self._maybe_log_save_evaluate(tr_loss, grad_norm, model, trial, epoch, ignore_keys_for_eval)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3007, in _maybe_log_save_evaluate
+    self._save_checkpoint(model, trial, metrics=metrics)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3097, in _save_checkpoint
+    self.save_model(output_dir, _internal_call=True)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3730, in save_model
+    self._save(output_dir)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\trainer.py", line 3834, in _save
+    self.model.save_pretrained(
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\transformers\modeling_utils.py", line 3029, in save_pretrained
+    safe_save_file(shard, os.path.join(save_directory, shard_file), metadata={"format": "pt"})
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\safetensors\torch.py", line 286, in save_file
+    serialize_file(_flatten(tensors), filename, metadata=metadata)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\safetensors\torch.py", line 496, in _flatten
+    return {
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\safetensors\torch.py", line 500, in <dictcomp>
+    "data": _tobytes(v, k),
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\safetensors\torch.py", line 460, in _tobytes
+    return data.tobytes()
+MemoryError

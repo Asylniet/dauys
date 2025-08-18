@@ -1,0 +1,42 @@
+2025-07-29 15:51:31,757 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.190:5000
+2025-07-29 15:51:31,757 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-07-29 15:51:52,459 - werkzeug - INFO - 192.168.8.190 - - [29/Jul/2025 15:51:52] "GET / HTTP/1.1" 200 -
+2025-07-29 15:51:52,516 - werkzeug - INFO - 192.168.8.190 - - [29/Jul/2025 15:51:52] "GET /static/styles.css HTTP/1.1" 200 -
+2025-07-29 15:51:52,862 - werkzeug - INFO - 192.168.8.190 - - [29/Jul/2025 15:51:52] "GET /list_models HTTP/1.1" 200 -
+2025-07-29 15:51:52,865 - werkzeug - INFO - 192.168.8.190 - - [29/Jul/2025 15:51:52] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-07-29 15:51:57,670 - werkzeug - INFO - 192.168.8.190 - - [29/Jul/2025 15:51:57] "POST /load_model HTTP/1.1" 200 -
+2025-07-29 15:53:22,301 - werkzeug - INFO - 192.168.8.190 - - [29/Jul/2025 15:53:22] "[35m[1mPOST /process_audio HTTP/1.1[0m" 500 -
+2025-07-30 11:05:37,374 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.190:5000
+2025-07-30 11:05:37,374 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-04 11:33:07,691 - __main__ - INFO - Соединение с Redis установлено успешно
+2025-08-04 12:03:16,018 - __main__ - INFO - Соединение с Redis установлено успешно
+2025-08-04 12:05:45,073 - __main__ - INFO - Соединение с Redis установлено успешно
+2025-08-04 12:35:02,364 - __main__ - INFO - Соединение с Redis установлено успешно
+2025-08-04 12:35:25,230 - __main__ - INFO - Соединение с Redis установлено успешно
+2025-08-04 12:35:26,041 - __main__ - INFO - Модель успешно загружена из models\fine_tuned_whisper_large_v3.2_kazakh
+2025-08-04 12:35:26,445 - __main__ - INFO - Сегментатор диаризации успешно инициализирован
+2025-08-04 12:35:26,445 - __main__ - INFO - Приложение инициализировано, используя устройство: cpu
+2025-08-04 12:35:26,449 - __main__ - INFO - Redis доступен, приложение готово к запуску
+2025-08-04 12:35:30,372 - __main__ - INFO - Получен список моделей: ['fine_tuned_model_20241226_155038', 'fine_tuned_model_20250131_130526', 'fine_tuned_whisper_large_v3.2_kazakh', 'Turbo', 'Whisper-kaz', 'whisper_base_kazakh_finetuned_20250729_143834', 'whisper_large_v3.2_kazakh_finetuned_20250728_181035']
+2025-08-04 12:35:30,399 - __main__ - ERROR - Необработанное исключение: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+Traceback (most recent call last):
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1458, in dispatch_request
+    self.raise_routing_exception(req)
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1440, in raise_routing_exception
+    raise request.routing_exception  # type: ignore
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\ctx.py", line 353, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "C:\Users\shama\PycharmProjects\PythonProject\.venv\lib\site-packages\werkzeug\routing\map.py", line 655, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2025-08-04 12:35:33,805 - __main__ - INFO - Память GPU очищена
+2025-08-04 12:35:34,789 - __main__ - INFO - Модель успешно загружена из models\Turbo
+2025-08-04 12:35:41,144 - __main__ - ERROR - Ошибка обработки аудио: 'AppConfig' object has no attribute 'UPLOAD_DIR'

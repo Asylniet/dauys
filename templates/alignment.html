@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выравнивание сегментов с транскрипцией</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <style>
+        .card {
+            margin-bottom: 20px;
+        }
+        .processing-indicator {
+            display: none;
+        }
+        pre {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4">Выравнивание сегментов с транскрипцией</h1>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Обработка отдельного файла</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="single-file-form">
+                            <div class="mb-3">
+                                <label for="file-path" class="form-label">Путь к файлу транскрипции</label>
+                                <input type="text" class="form-control" id="file-path" placeholder="saved_data/example.json" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Обработать файл</button>
+                            <div class="spinner-border text-primary processing-indicator mt-3" id="single-file-processing" role="status">
+                                <span class="visually-hidden">Загрузка...</span>
+                            </div>
+                        </form>
+                        <div id="single-file-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Обработка всех файлов в директории</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="directory-form">
+                            <div class="mb-3">
+                                <label for="directory-path" class="form-label">Путь к директории</label>
+                                <input type="text" class="form-control" id="directory-path" placeholder="saved_data" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Обработать все файлы</button>
+                            <div class="spinner-border text-primary processing-indicator mt-3" id="directory-processing" role="status">
+                                <span class="visually-hidden">Загрузка...</span>
+                            </div>
+                        </form>
+                        <div id="directory-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Просмотр результатов выравнивания</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="view-file-form">
+                            <div class="mb-3">
+                                <label for="aligned-file-path" class="form-label">Путь к обработанному файлу</label>
+                                <input type="text" class="form-control" id="aligned-file-path" placeholder="saved_data/example_aligned.json" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Просмотреть результаты</button>
+                            <div class="spinner-border text-primary processing-indicator mt-3" id="view-file-processing" role="status">
+                                <span class="visually-hidden">Загрузка...</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4" id="results-container" style="display:none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Выровненные сегменты</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="aligned-segments-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 mt-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Временные метки слов</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="word-timestamps-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/alignment.js"></script>
+    <script>
+        document.getElementById('single-file-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const filePath = document.getElementById('file-path').value;
+            const resultContainer = document.getElementById('single-file-result');
+            const processingIndicator = document.getElementById('single-file-processing');
+
+            resultContainer.innerHTML = '';
+            processingIndicator.style.display = 'inline-block';
+
+            try {
+                const result = await processTranscriptionFile(filePath);
+                resultContainer.innerHTML = `
+                    <div class="alert alert-success">
+                        ${result.message}<br>
+                        <small>Новый файл: ${result.new_file_path}</small>
+                    </div>
+                `;
+            } catch (error) {
+                resultContainer.innerHTML = `
+                    <div class="alert alert-danger">
+                        ${error.message}
+                    </div>
+                `;
+            } finally {
+                processingIndicator.style.display = 'none';
+            }
+        });
+
+        document.getElementById('directory-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const directoryPath = document.getElementById('directory-path').value;
+            const resultContainer = document.getElementById('directory-result');
+            const processingIndicator = document.getElementById('directory-processing');
+
+            resultContainer.innerHTML = '';
+            processingIndicator.style.display = 'inline-block';
+
+            try {
+                const result = await processAllTranscriptions(directoryPath);
+                let html = `
+                    <div class="alert alert-success">
+                        Обработано файлов: ${result.total_processed}<br>
+                        Ошибок: ${result.total_errors}
+                    </div>
+                `;
+
+                if (result.processed_files.length > 0) {
+                    html += '<h6>Обработанные файлы:</h6><ul>';
+                    result.processed_files.forEach(file => {
+                        html += `<li>${file.original_file} → ${file.aligned_file}</li>`;
+                    });
+                    html += '</ul>';
+                }
+
+                if (result.errors.length > 0) {
+                    html += '<h6>Ошибки:</h6><ul>';
+                    result.errors.forEach(error => {
+                        html += `<li>${error.file}: ${error.error}</li>`;
+                    });
+                    html += '</ul>';
+                }
+
+                resultContainer.innerHTML = html;
+            } catch (error) {
+                resultContainer.innerHTML = `
+                    <div class="alert alert-danger">
+                        ${error.message}
+                    </div>
+                `;
+            } finally {
+                processingIndicator.style.display = 'none';
+            }
+        });
+
+        document.getElementById('view-file-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const filePath = document.getElementById('aligned-file-path').value;
+            const processingIndicator = document.getElementById('view-file-processing');
+            const resultsContainer = document.getElementById('results-container');
+
+            processingIndicator.style.display = 'inline-block';
+            resultsContainer.style.display = 'none';
+
+            try {
+                // Загружаем содержимое файла
+                const response = await fetch('/api/view_file', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        file_path: filePath
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Ошибка при загрузке файла');
+                }
+
+                const fileData = await response.json();
+
+                // Отображаем выровненные сегменты и временные метки слов
+                if (fileData.segments) {
+                    displayAlignedSegments('aligned-segments-container', fileData.segments);
+                }
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выравнивание сегментов и транскрипции</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        .segment-row {
+            padding: 8px;
+            margin-bottom: 6px;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+        }
+        .segment-row:hover {
+            background-color: #e9ecef;
+        }
+        .time-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        #jsonFilesList {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .file-item {
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        .file-item:hover {
+            background-color: #e9ecef;
+        }
+        .selected-file {
+            background-color: #cfe2ff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Транскрибирование</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/train">Дообучение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/alignment">Выравнивание</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="mb-4">Выравнивание сегментов и транскрипции</h1>
+
+        <div class="row">
+            <!-- Панель с файлами -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Доступные файлы</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="jsonFilesList" class="list-group">
+                            <div class="d-flex justify-content-center align-items-center p-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Загрузка...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button id="alignButton" class="btn btn-primary w-100" disabled>
+                        Выровнять сегменты
+                    </button>
+                </div>
+            </div>
+
+            <!-- Панель с данными файла -->
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Данные файла</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="fileContent">
+                            <p class="text-center text-muted">Выберите файл для просмотра данных</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция результатов выравнивания -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Результаты выравнивания</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="alignmentResults">
+                            <p class="text-center text-muted">Нажмите "Выровнять сегменты" для выполнения выравнивания</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let selectedFilePath = null;
+            let currentFileData = null;
+
+            // Загружаем список JSON файлов
+            fetchJsonFiles();
+
+            // Обработчик кнопки выравнивания
+            document.getElementById('alignButton').addEventListener('click', function() {
+                if (selectedFilePath) {
+                    alignSegments(selectedFilePath);
+                }
+            });
+
+            // Функция для загрузки списка JSON файлов
+            function fetchJsonFiles() {
+                fetch('/list_json_files')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.files && data.files.length > 0) {
+                            displayJsonFiles(data.files);
+                        } else {
+                            document.getElementById('jsonFilesList').innerHTML = 
+                                '<p class="text-center text-muted">Файлы не найдены</p>';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Ошибка при получении списка файлов:', error);
+                        document.getElementById('jsonFilesList').innerHTML = 
+                            `<p class="text-center text-danger">Ошибка: ${error.message}</p>`;
+                    });
+            }
+
+            // Функция для отображения списка файлов
+            function displayJsonFiles(files) {
+                const filesList = document.getElementById('jsonFilesList');
+                filesList.innerHTML = '';
+
+                files.forEach(file => {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.dataset.path = file.path;
+                    fileItem.textContent = file.name;
+
+                    fileItem.addEventListener('click', function() {
+                        // Снимаем выделение со всех файлов
+                        document.querySelectorAll('.file-item').forEach(item => {
+                            item.classList.remove('selected-file');
+                        });
+
+                        // Выделяем выбранный файл
+                        this.classList.add('selected-file');
+
+                        // Запоминаем путь к выбранному файлу
+                        selectedFilePath = this.dataset.path;
+
+                        // Загружаем содержимое файла
+                        loadFileContent(selectedFilePath);
+
+                        // Разблокируем кнопку выравнивания
+                        document.getElementById('alignButton').disabled = false;
+                    });
+
+                    filesList.appendChild(fileItem);
+                });
+            }
+
+            // Функция для загрузки содержимого файла
+            function loadFileContent(filePath) {
+                fetch(`/get_json_content?file_path=${encodeURIComponent(filePath)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        currentFileData = data;
+                        displayFileContent(data);
+                    })
+                    .catch(error => {
+                        console.error('Ошибка при загрузке содержимого файла:', error);
+                        document.getElementById('fileContent').innerHTML = 
+                            `<p class="text-center text-danger">Ошибка: ${error.message}</p>`;
+                    });
+            }
+
+            // Функция для отображения содержимого файла
+            function displayFileContent(data) {
+                const contentContainer = document.getElementById('fileContent');
+                contentContainer.innerHTML = '';
+
+                // Отображаем название аудио файла
+                if (data.audio_file) {
+                    const audioFileElement = document.createElement('p');
+                    audioFileElement.innerHTML = `<strong>Аудио файл:</strong> ${data.audio_file}`;
+                    contentContainer.appendChild(audioFileElement);
+                }
+
+                // Отображаем транскрипцию
+                if (data.transcription) {
+                    const transcriptionHeader = document.createElement('h6');
+                    transcriptionHeader.className = 'mt-3';
+                    transcriptionHeader.textContent = 'Транскрипция:';
+                    contentContainer.appendChild(transcriptionHeader);
+
+                    const transcriptionElement = document.createElement('p');
+                    transcriptionElement.className = 'p-2 bg-light rounded';
+                    transcriptionElement.textContent = data.transcription;
+                    contentContainer.appendChild(transcriptionElement);
+                }
+
+                // Отображаем сегменты
+                if (data.segments && data.segments.length > 0) {
+                    const segmentsHeader = document.createElement('h6');
+                    segmentsHeader.className = 'mt-3';
+                    segmentsHeader.textContent = `Сегменты (${data.segments.length}):`;
+                    contentContainer.appendChild(segmentsHeader);
+
+                    const segmentsContainer = document.createElement('div');
+                    segmentsContainer.className = 'mt-2';
+
+                    // Отображаем только первые 5 сегментов
+                    const displayLimit = Math.min(5, data.segments.length);
+                    for (let i = 0; i < displayLimit; i++) {
+                        const segment = data.segments[i];
+                        const segmentElement = document.createElement('div');
+                        segmentElement.className = 'segment-row';
+
+                        const timeLabel = document.createElement('div');
+                        timeLabel.className = 'time-label';
+                        timeLabel.textContent = `${segment.start.toFixed(2)}s - ${segment.end.toFixed(2)}s`;
+
+                        const textContent = document.createElement('div');
+                        textContent.textContent = segment.text;
+
+                        segmentElement.appendChild(timeLabel);
+                        segmentElement.appendChild(textContent);
+                        segmentsContainer.appendChild(segmentElement);
+                    }
+
+                    // Если сегментов больше 5, показываем сообщение
+                    if (data.segments.length > 5) {
+                        const moreSegmentsElement = document.createElement('p');
+                        moreSegmentsElement.className = 'text-center text-muted mt-2';
+                        moreSegmentsElement.textContent = `...и еще ${data.segments.length - 5} сегментов`;
+                        segmentsContainer.appendChild(moreSegmentsElement);
+                    }
+
+                    contentContainer.appendChild(segmentsContainer);
+                }
+            }
+
+            // Функция для выравнивания сегментов
+            function alignSegments(filePath) {
+                document.getElementById('alignButton').disabled = true;
+                document.getElementById('alignButton').innerHTML = '
+                    <span class="spinner-border spinner-border-sm" role="status"></span>
+                    Выравнивание...
+                ';
+
+                fetch('/align_segments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ file_path: filePath })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('alignButton').disabled = false;
+                    document.getElementById('alignButton').textContent = 'Выровнять сегменты';
+
+                    if (data.error) {
+                        displayAlignmentResults({ error: data.error });
+                    } else {
+                        // Обновляем текущие данные файла
+                        currentFileData.segments = data.segments;
+                        // Отображаем обновленное содержимое файла
+                        displayFileContent(currentFileData);
+                        // Отображаем результаты выравнивания
+                        displayAlignmentResults(data);
+                    }
+                })
+                .catch(error => {
+                    console.error('Ошибка при выравнивании сегментов:', error);
+                    document.getElementById('alignButton').disabled = false;
+                    document.getElementById('alignButton').textContent = 'Выровнять сегменты';
+                    displayAlignmentResults({ error: error.message });
+                });
+            }
+
+            // Функция для отображения результатов выравнивания
+            function displayAlignmentResults(data) {
+                const resultsContainer = document.getElementById('alignmentResults');
+                resultsContainer.innerHTML = '';
+
+                if (data.error) {
+                    const errorElement = document.createElement('div');
+                    errorElement.className = 'alert alert-danger';
+                    errorElement.textContent = `Ошибка: ${data.error}`;
+                    resultsContainer.appendChild(errorElement);
+                    return;
+                }
+
+                const successMessage = document.createElement('div');
+                successMessage.className = 'alert alert-success';
+                successMessage.textContent = data.message || 'Выравнивание успешно выполнено';
+                resultsContainer.appendChild(successMessage);
+
+                // Отображаем примеры обновленных сегментов
+                if (data.segments && data.segments.length > 0) {
+                    const segmentsHeader = document.createElement('h6');
+                    segmentsHeader.className = 'mt-3';
+                    segmentsHeader.textContent = 'Обновленные сегменты:';
+                    resultsContainer.appendChild(segmentsHeader);
+
+                    const segmentsContainer = document.createElement('div');
+                    segmentsContainer.className = 'mt-2';
+
+                    // Отображаем только первые 10 сегментов
+                    const displayLimit = Math.min(10, data.segments.length);
+                    for (let i = 0; i < displayLimit; i++) {
+                        const segment = data.segments[i];
+                        const segmentElement = document.createElement('div');
+                        segmentElement.className = 'segment-row';
+
+                        const timeLabel = document.createElement('div');
+                        timeLabel.className = 'time-label';
+                        timeLabel.textContent = `${segment.start.toFixed(2)}s - ${segment.end.toFixed(2)}s`;
+
+                        const textContent = document.createElement('div');
+                        textContent.textContent = segment.text;
+
+                        segmentElement.appendChild(timeLabel);
+                        segmentElement.appendChild(textContent);
+                        segmentsContainer.appendChild(segmentElement);
+                    }
+
+                    resultsContainer.appendChild(segmentsContainer);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+                if (fileData.word_timestamps) {
+                    displayWordTimestamps('word-timestamps-container', fileData.word_timestamps);
+                }
+
+                resultsContainer.style.display = 'flex';
+            } catch (error) {
+                alert(`Ошибка при загрузке файла: ${error.message}`);
+            } finally {
+                processingIndicator.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

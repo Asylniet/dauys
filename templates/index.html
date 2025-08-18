@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAUYS</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link type="image/x-icon" rel="shortcut icon" href="/static/logo.ico" />
+    <script src="/static/js/wavesurfer.min.js"></script>
+</head>
+<body>
+    <header>
+        <ul class="custom-menu">
+            <li class="logo">
+                <a href="/">
+                    <img src="/static/logo.svg" alt="DAUYS">
+                </a>
+            </li>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/train">Дообучение</a></li>
+        </ul>
+    </header>
+
+    <div class="container transcription_container">
+        <h1>DAUYS</h1>
+
+        <div class="model-selection">
+            <label for="modelSelect" class="text-general mr-20">Выберите модель для транскрибирования:</label>
+            <select id="modelSelect" class="dropdown mr-20 text-general"></select>
+            <button id="loadModel" class="btn text-general">Загрузить модель</button>
+        </div>
+
+        <div class="upload-section">
+            <label class="input-file">
+                <span class="input-file-text" type="text"></span>
+                <input type="file" id="audioInput" accept="audio/*">
+                <span class="input-file-btn mr-20">Выберите файл</span>
+            </label>
+            <button id="processButton" class="btn process text-general">Обработать аудио</button>
+        </div>
+
+        <!-- Индикатор прогресса -->
+        <div id="progressBar" style="display: none; margin: 20px 0;">
+            <div id="progress" style="width: 0; height: 20px; background: #1d1d41; text-align: center; color: white;"></div>
+        </div>
+
+        <div class="wave-container">
+            <div id="waveform" class="waveform-container"></div>
+            <div class="audio-controls">
+                <button id="playBtn" class="btn text-general">⏯️ Воспроизвести</button>
+                <button id="pauseBtn" class="btn text-general">⏸️ Пауза</button>
+                <button id="stopBtn" class="btn text-general">⏹️ Остановить</button>
+            </div>
+        </div>
+
+        <div id="segToolbar">
+            <input id="segSearch" class="input" type="search" placeholder="Поиск по тексту/спикеру..." />
+            <button id="segDensity" class="btn" type="button">Плотность</button>
+            <button id="segExpand" class="btn" type="button">Развернуть/Свернуть</button>
+            <button id="segSave" class="btn" type="button">Сохранить</button>
+        </div>
+
+        <div id="segListWrap">
+          <div id="segList"></div>
+        </div>
+
+        <div id="results" class="results"></div>
+
+        <textarea id="editText" class="text-area" oninput="autoResize(this)" placeholder="Текст для дообучения"></textarea>
+
+        <button id="saveButton" class="btn text-general">Сохранить изменения</button>
+        <button id="downloadButton" class="btn text-general">Скачать транскрипцию</button>
+    </div>
+
+<script>
+// ==================== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ====================
+let wavesurfer = null;
+let currentAudioPath = null;
+let segmentTimeoutId = null;
+let segments = [];
+
+// ==================== ИНИЦИАЛИЗАЦИЯ ====================
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("🚀 Страница загружена, начинаем инициализацию...");
+
+    // Проверяем что WaveSurfer загружен
+    if (typeof WaveSurfer === 'undefined') {
+        console.error('❌ WaveSurfer не загружен!');
+        alert('Ошибка: WaveSurfer не загружен. Проверьте интернет-соединение.');
+        return;
+    }
+
+    // 1. Инициализируем WaveSurfer
+    initializeWaveSurfer();
+
+    // 2. Привязываем обработчики событий
+    bindEventHandlers();
+
+    // 3. Загружаем модели
+    loadModels();
+
+    // 4. Обработка выбора файлов
+    setupFileInputs();
+});
+
+// ==================== ИНИЦИАЛИЗАЦИЯ WAVESURFER ====================
+function initializeWaveSurfer() {
+    console.log("🎵 Инициализируем WaveSurfer...");
+
+    try {
+        const waveformContainer = document.getElementById('waveform');
+        if (!waveformContainer) {
+            console.error('❌ Контейнер #waveform не найден!');
+            return;
+        }
+
+        wavesurfer = WaveSurfer.create({
+            container: '#waveform',
+            waveColor: '#1d1d41',
+            progressColor: '#4fc3f7',
+            height: 100,
+            responsive: true,
+            normalize: true,
+            backend: 'WebAudio'
+        });
+
+        wavesurfer.on('ready', () => {
+            console.log('✅ WaveSurfer готов к работе!');
+        });
+
+        wavesurfer.on('error', (error) => {
+            console.error('❌ Ошибка WaveSurfer:', error);
+        });
+
+        wavesurfer.on('loading', (percent) => {
+            console.log(`⏳ Загрузка аудио: ${percent}%`);
+        });
+
+        console.log("✅ WaveSurfer инициализирован успешно");
+    } catch (error) {
+        console.error("❌ Ошибка инициализации WaveSurfer:", error);
+    }
+}
+
+// ==================== ПРИВЯЗКА ОБРАБОТЧИКОВ ====================
+function bindEventHandlers() {
+    console.log("🔗 Привязываем обработчики событий...");
+
+    // Кнопка обработки аудио
+    const processButton = document.getElementById("processButton");
+    if (processButton) {
+        processButton.addEventListener("click", processAudioWithInteractivity);
+        console.log("✅ Обработчик processButton привязан");
+    } else {
+        console.error("❌ Кнопка #processButton не найдена!");
+    }
+
+    // Кнопки управления аудио
+    bindAudioControls();
+
+    // Кнопки сохранения и скачивания
+    bindSaveDownloadButtons();
+
+    // Кнопки управления моделями
+    bindModelButtons();
+}
+
+function bindAudioControls() {
+    const playBtn = document.getElementById("playBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const stopBtn = document.getElementById("stopBtn");
+
+    if (playBtn) {
+        playBtn.onclick = () => {
+            console.log("🎵 Клик по Play");
+
+            if (!wavesurfer) {
+                console.warn("⚠️ WaveSurfer не инициализирован");
+                alert("Аудиоплеер не готов");
+                return;
+            }
+
+            try {
+                const duration = wavesurfer.getDuration();
+                if (!duration || duration === 0) {
+                    console.warn("⚠️ Аудио не загружено");
+                    alert("Сначала загрузите и обработайте аудиофайл");
+                    return;
+                }
+
+                wavesurfer.playPause();
+            } catch (error) {
+                console.error("❌ Ошибка воспроизведения:", error);
+                alert("Ошибка воспроизведения аудио");
+            }
+        };
+        console.log("✅ Кнопка Play привязана");
+    }
+
+    if (pauseBtn) {
+        pauseBtn.onclick = () => {
+            console.log("⏸ Клик по Pause");
+
+            if (!wavesurfer) {
+                console.warn("⚠️ WaveSurfer не инициализирован");
+                return;
+            }
+
+            try {
+                wavesurfer.pause();
+                clearSegmentTimeout();
+            } catch (error) {
+                console.error("❌ Ошибка паузы:", error);
+            }
+        };
+        console.log("✅ Кнопка Pause привязана");
+    }
+
+    if (stopBtn) {
+        stopBtn.onclick = () => {
+            console.log("⏹ Клик по Stop");
+
+            if (!wavesurfer) {
+                console.warn("⚠️ WaveSurfer не инициализирован");
+                return;
+            }
+
+            try {
+                wavesurfer.stop();
+                clearSegmentTimeout();
+            } catch (error) {
+                console.error("❌ Ошибка остановки:", error);
+            }
+        };
+        console.log("✅ Кнопка Stop привязана");
+    }
+}
+
+function bindSaveDownloadButtons() {
+    const saveButton = document.getElementById("saveButton");
+    const downloadButton = document.getElementById("downloadButton");
+
+    if (saveButton) {
+        saveButton.addEventListener("click", async () => {
+            const editTextArea = document.getElementById("editText");
+            const correctedText = editTextArea.value.trim();
+
+            if (!correctedText || !currentAudioPath) {
+                alert('Нет данных для сохранения');
+                return;
+            }
+
+            try {
+                const response = await fetch('/save_edits', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        audio_file: currentAudioPath,
+                        corrected_transcription: correctedText,
+                        segments: segments
+                    }),
+                });
+
+                const data = await response.json();
+                if (data.error) {
+                    alert('Ошибка сохранения: ' + data.error);
+                } else {
+                    alert('Изменения сохранены успешно!');
+                }
+            } catch (error) {
+                console.error('Ошибка при сохранении:', error);
+                alert('Ошибка при сохранении изменений');
+            }
+        });
+    }
+
+    if (downloadButton) {
+        downloadButton.addEventListener("click", () => {
+            const editTextArea = document.getElementById("editText");
+            const transcriptionText = editTextArea.value;
+
+            if (!transcriptionText) {
+                alert("Текст транскрипции отсутствует.");
+                return;
+            }
+
+            const blob = new Blob([transcriptionText], { type: "text/plain" });
+            const downloadLink = document.createElement("a");
+            downloadLink.href = URL.createObjectURL(blob);
+            downloadLink.download = "transcription.txt";
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        });
+    }
+}
+
+function bindModelButtons() {
+    const loadModelButton = document.getElementById("loadModel");
+
+    if (loadModelButton) {
+        loadModelButton.addEventListener("click", async () => {
+            const modelSelect = document.getElementById("modelSelect");
+            const selectedModel = modelSelect.value;
+
+            if (!selectedModel) {
+                alert("Пожалуйста, выберите модель");
+                return;
+            }
+
+            const originalButtonText = loadModelButton.textContent;
+            try {
+                setLoadingState(true, loadModelButton, originalButtonText);
+
+                const response = await fetch("/load_model", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ model_name: selectedModel })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка сервера: ${response.status}`);
+                }
+
+                const data = await response.json();
+                alert(data.message || "Модель успешно загружена");
+            } catch (error) {
+                console.error("Ошибка загрузки модели:", error);
+                alert(`Ошибка загрузки модели: ${error.message}`);
+            } finally {
+                setLoadingState(false, loadModelButton, originalButtonText);
+            }
+        });
+    }
+}
+
+// ==================== ОБРАБОТКА АУДИО ====================
+async function processAudioWithInteractivity() {
+    console.log("🎧 Начинаем обработку аудио...");
+
+    const fileInput = document.getElementById("audioInput");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Пожалуйста, выберите аудио файл");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("audio", file);
+
+    const progressBar = document.getElementById("progressBar");
+    const progress = document.getElementById("progress");
+
+    // Показываем прогресс
+    if (progressBar) progressBar.style.display = "block";
+    if (progress) {
+        progress.style.width = "0%";
+        progress.textContent = "Обработка...";
+    }
+
+    try {
+        console.log("📡 Отправляем запрос на сервер...");
+        const response = await fetch("/process_audio", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log("📦 Получены данные:", data);
+
+        if (data.error) {
+            throw new Error(data.error);
+        }
+
+        if (progress) {
+            progress.style.width = "100%";
+            progress.textContent = "Готово!";
+        }
+
+        // Сохраняем сегменты глобально
+        segments = data.segments || [];
+
+        // Отображаем результаты
+        displayInteractiveResults(data);
+
+        // Загружаем аудио в WaveSurfer
+        if (data.audio_file_path && wavesurfer) {
+            console.log("🎵 Загружаем аудио в WaveSurfer:", data.audio_file_path);
+            try {
+                currentAudioPath = data.audio_file_path;
+                await wavesurfer.load(currentAudioPath);
+                console.log("✅ Аудио успешно загружено в WaveSurfer");
+            } catch (audioError) {
+                console.error("❌ Ошибка загрузки аудио в WaveSurfer:", audioError);
+                alert("Аудио обработано, но возникла ошибка при загрузке в плеер");
+            }
+        }
+
+    } catch (error) {
+        console.error("❌ Ошибка при обработке:", error);
+        alert(`Ошибка при обработке: ${error.message}`);
+        if (progress) progress.textContent = "Ошибка!";
+    } finally {
+        setTimeout(() => {
+            if (progressBar) progressBar.style.display = "none";
+        }, 2000);
+    }
+}
+
+// ==================== ОТОБРАЖЕНИЕ РЕЗУЛЬТАТОВ ====================
+function displayInteractiveResults(data) {
+    const resultsDiv = document.getElementById("results");
+    if (!resultsDiv) return;
+
+    // 1) Транскрипция (сохраняем текущий функционал)
+    resultsDiv.innerHTML = "";
+    if (data.transcription) {
+        const transcriptionDiv = document.createElement("div");
+        transcriptionDiv.className = "transcription-result";
+        transcriptionDiv.innerHTML = `<h3>Транскрипция</h3><p>${data.transcription}</p>`;
+        resultsDiv.appendChild(transcriptionDiv);
+
+        const editTextArea = document.getElementById("editText");
+        if (editTextArea) editTextArea.value = data.transcription;
+    }
+
+    // 2) Панель управления сегментами (компактный UI)
+    // ВАЖНО: соответствующие элементы будут добавлены на шаге 4 (HTML).
+    const toolbar = document.getElementById("segToolbar");
+    const listWrap = document.getElementById("segListWrap");
+    if (!toolbar || !listWrap) {
+        console.warn("segToolbar/segListWrap не найдены. Добавим HTML на шаге 4.");
+        return;
+    }
+
+    // 3) Рендер компактного списка
+    window.__allSegments = Array.isArray(data.segments) ? data.segments.slice() : [];
+    renderCompactSegments(); // первичный рендер
+
+    // 4) Привязка контролов
+    attachCompactControls();
+}
+
+// [AI-HOOK:compact-ui:js] — ДОБАВЬТЕ НИЖЕ вспомогательные функции
+function attachCompactControls() {
+    const search = document.getElementById("segSearch");
+    const density = document.getElementById("segDensity");
+    const expand = document.getElementById("segExpand");
+    const saveBtn = document.getElementById("segSave");
+
+    if (search && !search.__bound) {
+        search.__bound = true;
+        search.addEventListener('input', () => renderCompactSegments());
+    }
+    if (density && !density.__bound) {
+        density.__bound = true;
+        density.addEventListener('click', () => {
+            document.getElementById("segListWrap")?.classList.toggle('dense');
+        });
+    }
+    if (expand && !expand.__bound) {
+        expand.__bound = true;
+        expand.addEventListener('click', () => {
+            const wrap = document.getElementById("segListWrap");
+            // переключаем класс expanded у контейнера: строки показывают 1 или 3 строки текста
+            wrap?.classList.toggle('expanded');
+        });
+    }
+    if (saveBtn && !saveBtn.__bound) {
+        saveBtn.__bound = true;
+        saveBtn.addEventListener('click', () => saveCompactSegments());
+    }
+}
+
+function renderCompactSegments() {
+    const wrap = document.getElementById("segList");
+    if (!wrap) return;
+
+    const searchVal = (document.getElementById("segSearch")?.value || "").trim().toLowerCase();
+    const list = (window.__allSegments || []).filter(s => {
+        if (!searchVal) return true;
+        const hay = `${(s.speaker||'').toLowerCase()} ${(s.text||'').toLowerCase()}`;
+        return hay.includes(searchVal);
+    });
+
+    // компактный список: одна строка (или две) + значок спикера + время
+    wrap.innerHTML = list.map((seg, idx) => {
+        const start = Number(seg.start || 0);
+        const end = Number(seg.end || 0);
+        const dur = Math.max(0, end - start);
+        const safeText = (seg.text || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const speaker = (seg.speaker || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `
+            <div class="cseg-item" data-idx="${idx}">
+                <div class="cseg-line">
+                    <span class="cseg-time">${fmtMMSS(start)}–${fmtMMSS(end)}</span>
+                    <span class="cseg-speaker">${speaker || '—'}</span>
+                    <button class="cseg-play" title="Воспроизвести">▶</button>
+                </div>
+                <div class="cseg-text" title="${safeText}">${safeText || '—'}</div>
+                <div class="cseg-actions">
+                    <button class="cseg-edit" title="Редактировать">✎</button>
+                    <button class="cseg-trim-l" title="Сдвинуть начало -0.1с">[</button>
+                    <button class="cseg-trim-r" title="Сдвинуть конец +0.1с">]</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    // навешиваем обработчики
+    wrap.querySelectorAll('.cseg-play').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.closest('.cseg-item').dataset.idx);
+            const seg = window.__allSegments[idx];
+            if (seg) playSegment(seg);
+        });
+    });
+
+    wrap.querySelectorAll('.cseg-edit').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.closest('.cseg-item').dataset.idx);
+            openEditDialog(idx);
+        });
+    });
+
+    wrap.querySelectorAll('.cseg-trim-l').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.closest('.cseg-item').dataset.idx);
+            const seg = window.__allSegments[idx];
+            seg.start = Math.max(0, Number(seg.start) - 0.1);
+            renderCompactSegments();
+        });
+    });
+
+    wrap.querySelectorAll('.cseg-trim-r').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.closest('.cseg-item').dataset.idx);
+            const seg = window.__allSegments[idx];
+            seg.end = Number(seg.end) + 0.1;
+            renderCompactSegments();
+        });
+    });
+}
+
+function openEditDialog(idx) {
+    const seg = window.__allSegments[idx];
+    if (!seg) return;
+    const start = prompt("Начало (сек):", String(seg.start ?? 0));
+    if (start === null) return;
+    const end = prompt("Конец (сек):", String(seg.end ?? 0));
+    if (end === null) return;
+    const speaker = prompt("Спикер:", seg.speaker || "");
+    if (speaker === null) return;
+    const text = prompt("Текст:", seg.text || "");
+    if (text === null) return;
+
+    const s = Number(start), e = Number(end);
+    if (!Number.isFinite(s) || !Number.isFinite(e) || e <= s) {
+        alert("Некорректные границы времени");
+        return;
+    }
+    seg.start = s;
+    seg.end = e;
+    seg.speaker = speaker;
+    seg.text = text;
+    renderCompactSegments();
+}
+
+async function saveCompactSegments() {
+    try {
+        const res = await fetch('/segments', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({segments: window.__allSegments || []})
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        alert('Сегменты сохранены');
+    } catch (e) {
+        console.error(e);
+        alert('Не удалось сохранить сегменты');
+    }
+}
+
+// форматирование времени мм:сс.с
+function fmtMMSS(t) {
+    if (!Number.isFinite(t)) return '00:00.0';
+    const m = Math.floor(t / 60).toString().padStart(2, '0');
+    const s = Math.floor(t % 60).toString().padStart(2, '0');
+    const d = Math.floor((t - Math.floor(t)) * 10);
+    return `${m}:${s}.${d}`;
+}
+
+// ==================== СОЗДАНИЕ ИНТЕРАКТИВНЫХ ЭЛЕМЕНТОВ ====================
+function createInteractiveSegment(segment, index) {
+    console.log(`🎯 Создаем сегмент ${index}:`, segment);
+
+    const segmentDiv = document.createElement("div");
+    segmentDiv.className = "segment-item";
+    segmentDiv.dataset.segmentIndex = index;
+
+    // Стилизация
+    Object.assign(segmentDiv.style, {
+        cursor: "pointer",
+        padding: "12px",
+        margin: "8px 0",
+        border: "2px solid #ddd",
+        borderRadius: "8px",
+        backgroundColor: "#f9f9f9",
+        color: "#333",
+        transition: "all 0.3s ease",
+        userSelect: "none"
+    });
+
+    // Содержимое
+    const startTime = parseFloat(segment.start) || 0;
+    const endTime = parseFloat(segment.end) || 0;
+    const duration = (endTime - startTime).toFixed(2);
+
+    segmentDiv.innerHTML = `
+        <div style="font-size: 12px; color: #666; margin-bottom: 8px; font-weight: 500;">
+            ⏱️ ${startTime.toFixed(2)}s - ${endTime.toFixed(2)}s (${duration}s)
+        </div>
+        <div style="font-size: 14px; line-height: 1.4;">
+            ${segment.text || 'Текст отсутствует'}
+        </div>
+        <div style="font-size: 11px; color: #999; margin-top: 5px;">
+            🔊 Кликните для воспроизведения
+        </div>
+    `;
+
+    // Обработчики событий
+    segmentDiv.addEventListener('mouseenter', () => {
+        Object.assign(segmentDiv.style, {
+            backgroundColor: "#e3f2fd",
+            borderColor: "#2196f3",
+            transform: "translateY(-2px)",
+            boxShadow: "0 4px 12px rgba(33, 150, 243, 0.3)"
+        });
+    });
+
+    segmentDiv.addEventListener('mouseleave', () => {
+        if (!segmentDiv.classList.contains('playing')) {
+            Object.assign(segmentDiv.style, {
+                backgroundColor: "#f9f9f9",
+                borderColor: "#ddd",
+                transform: "translateY(0)",
+                boxShadow: "none"
+            });
+        }
+    });
+
+    segmentDiv.addEventListener('click', () => {
+        console.log(`🎵 Клик по сегменту ${index}`);
+        playSegment(segment, segmentDiv);
+    });
+
+    return segmentDiv;
+}
+
+function createInteractiveWord(word, index) {
+    const wordSpan = document.createElement("span");
+    wordSpan.className = "word-item";
+    wordSpan.textContent = word.text || word.word || '';
+    wordSpan.title = `${word.start?.toFixed(2)}s - ${word.end?.toFixed(2)}s`;
+
+    Object.assign(wordSpan.style, {
+        cursor: "pointer",
+        padding: "4px 6px",
+        margin: "2px",
+        borderRadius: "4px",
+        backgroundColor: "#e8f4fd",
+        border: "1px solid #b3d9ff",
+        color: "#1976d2",
+        fontSize: "14px",
+        transition: "all 0.2s ease",
+        userSelect: "none"
+    });
+
+    wordSpan.addEventListener('mouseenter', () => {
+        Object.assign(wordSpan.style, {
+            backgroundColor: "#ffeb3b",
+            borderColor: "#fbc02d",
+            transform: "scale(1.05)"
+        });
+    });
+
+    wordSpan.addEventListener('mouseleave', () => {
+        if (!wordSpan.classList.contains('playing')) {
+            Object.assign(wordSpan.style, {
+                backgroundColor: "#e8f4fd",
+                borderColor: "#b3d9ff",
+                transform: "scale(1)"
+            });
+        }
+    });
+
+    wordSpan.addEventListener('click', () => {
+        console.log(`🎵 Клик по слову: "${word.text || word.word}"`);
+        playWord(word, wordSpan);
+    });
+
+    return wordSpan;
+}
+
+// ==================== ВОСПРОИЗВЕДЕНИЕ ====================
+function playSegment(segment) {
+    console.log("🎵 Попытка воспроизвести сегмент:", segment);
+
+    // Проверяем, что WaveSurfer инициализирован и аудио загружено
+    if (!wavesurfer) {
+        console.error("❌ WaveSurfer не инициализирован");
+        alert("Ошибка: аудиоплеер не инициализирован");
+        return;
+    }
+
+    // Проверяем готовность по-другому для WaveSurfer v7
+    try {
+        const duration = wavesurfer.getDuration();
+        if (!duration || duration === 0) {
+            console.error("❌ WaveSurfer не готов или аудио не загружено");
+            alert("Сначала загрузите и обработайте аудиофайл");
+            return;
+        }
+    } catch (error) {
+        console.error("❌ Ошибка получения продолжительности:", error);
+        alert("Аудио не готово к воспроизведению");
+        return;
+    }
+
+    // Останавливаем текущее воспроизведение
+    wavesurfer.stop();
+
+    // Очищаем предыдущий таймаут
+    clearSegmentTimeout();
+
+    try {
+        const startTime = parseFloat(segment.start);
+        const endTime = parseFloat(segment.end);
+
+        console.log(`🎵 Воспроизводим сегмент: ${startTime}s - ${endTime}s`);
+
+        // Переходим к началу сегмента
+        wavesurfer.seekTo(startTime / wavesurfer.getDuration());
+
+        // Запускаем воспроизведение
+        wavesurfer.play();
+
+        // Останавливаем в конце сегмента
+        const segmentDuration = (endTime - startTime) * 1000; // в миллисекундах
+        segmentTimeoutId = setTimeout(() => {
+            wavesurfer.pause();
+            console.log("⏹ Воспроизведение сегмента завершено");
+        }, segmentDuration);
+
+    } catch (error) {
+        console.error("❌ Ошибка воспроизведения сегмента:", error);
+        alert("Ошибка воспроизведения сегмента");
+    }
+}
+
+function playWord(word, wordElement) {
+    if (!wavesurfer || !wavesurfer.isReady) {
+        console.warn("⚠️ WaveSurfer не готов для воспроизведения слова");
+        return;
+    }
+
+    if (!word.start || !word.end) {
+        console.warn("⚠️ У слова нет временных меток:", word);
+        return;
+    }
+
+    try {
+        clearAllHighlights();
+        clearSegmentTimeout();
+
+        wordElement.classList.add('playing');
+        Object.assign(wordElement.style, {
+            backgroundColor: "#ff9800",
+            borderColor: "#f57c00",
+            color: "#fff"
+        });
+
+        const startTime = parseFloat(word.start);
+        const endTime = parseFloat(word.end);
+        const duration = wavesurfer.getDuration();
+
+        if (duration > 0) {
+            const seekPosition = startTime / duration;
+            wavesurfer.seekTo(seekPosition);
+            wavesurfer.play();
+
+            const wordDuration = (endTime - startTime) * 1000;
+            segmentTimeoutId = setTimeout(() => {
+                if (wavesurfer && wavesurfer.isPlaying()) {
+                    wavesurfer.pause();
+                }
+                wordElement.classList.remove('playing');
+                Object.assign(wordElement.style, {
+                    backgroundColor: "#e8f4fd",
+                    borderColor: "#b3d9ff",
+                    color: "#1976d2"
+                });
+            }, wordDuration);
+        }
+    } catch (error) {
+        console.error("❌ Ошибка воспроизведения слова:", error);
+    }
+}
+
+function clearSegmentTimeout() {
+    if (segmentTimeoutId) {
+        clearTimeout(segmentTimeoutId);
+        segmentTimeoutId = null;
+        console.log("⏹ Таймаут сегмента очищен");
+    }
+}
+
+// ==================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ====================
+function clearAllHighlights() {
+    document.querySelectorAll('.segment-item, .word-item').forEach(el => {
+        el.classList.remove('playing');
+    });
+
+    document.querySelectorAll('.segment-item').forEach(el => {
+        Object.assign(el.style, {
+            backgroundColor: "#f9f9f9",
+            borderColor: "#ddd",
+            boxShadow: "none",
+            transform: "translateY(0)"
+        });
+    });
+
+    document.querySelectorAll('.word-item').forEach(el => {
+        Object.assign(el.style, {
+            backgroundColor: "#e8f4fd",
+            borderColor: "#b3d9ff",
+            color: "#1976d2",
+            transform: "scale(1)"
+        });
+    });
+}
+
+function clearSegmentTimeout() {
+    if (segmentTimeoutId) {
+        clearTimeout(segmentTimeoutId);
+        segmentTimeoutId = null;
+    }
+}
+
+async function loadAudioIntoWaveSurfer(audioPath) {
+    console.log("🎵 Загружаем аудио в WaveSurfer:", audioPath);
+
+    if (!wavesurfer) {
+        console.error("❌ WaveSurfer не инициализирован");
+        return false;
+    }
+
+    try {
+        // Загружаем аудио
+        await wavesurfer.load(audioPath);
+
+        // Ждем событие 'ready'
+        return new Promise((resolve) => {
+            const onReady = () => {
+                console.log("✅ Аудио успешно загружено в WaveSurfer");
+                wavesurfer.un('ready', onReady); // Отписываемся от события
+                resolve(true);
+            };
+
+            const onError = (error) => {
+                console.error("❌ Ошибка загрузки аудио в WaveSurfer:", error);
+                wavesurfer.un('error', onError);
+                resolve(false);
+            };
+
+            wavesurfer.on('ready', onReady);
+            wavesurfer.on('error', onError);
+        });
+    } catch (error) {
+        console.error("❌ Ошибка загрузки аудио:", error);
+        return false;
+    }
+}
+
+// ==================== ЗАГРУЗКА МОДЕЛЕЙ ====================
+function setLoadingState(isLoading, element, originalText) {
+    if (isLoading) {
+        element.disabled = true;
+        element.textContent = "Загрузка...";
+        element.classList.add("loading");
+    } else {
+        element.disabled = false;
+        element.textContent = originalText;
+        element.classList.remove("loading");
+    }
+}
+
+async function loadModels() {
+    console.log("🤖 Загружаем список моделей...");
+
+    try {
+        const modelSelect = document.getElementById("modelSelect");
+        if (!modelSelect) return;
+
+        setLoadingState(true, modelSelect, "");
+
+        const response = await fetch("/list_models");
+        if (!response.ok) {
+            throw new Error(`Ошибка сервера: ${response.status}`);
+        }
+
+        const data = await response.json();
+        modelSelect.innerHTML = "";
+
+        if (data.models && data.models.length > 0) {
+            data.models.forEach(model => {
+                const option = document.createElement("option");
+                option.value = model;
+                option.textContent = model;
+                modelSelect.appendChild(option);
+            });
+            console.log("✅ Загружены модели:", data.models);
+        } else {
+            const option = document.createElement("option");
+            option.textContent = "Модели не найдены";
+            option.disabled = true;
+            modelSelect.appendChild(option);
+        }
+    } catch (error) {
+        console.error("❌ Ошибка получения списка моделей:", error);
+        const modelSelect = document.getElementById("modelSelect");
+        if (modelSelect) {
+            const option = document.createElement("option");
+            option.textContent = "Ошибка загрузки моделей";
+            option.disabled = true;
+            modelSelect.appendChild(option);
+        }
+    } finally {
+        const modelSelect = document.getElementById("modelSelect");
+        if (modelSelect) {
+            setLoadingState(false, modelSelect, "");
+        }
+    }
+}
+
+// ==================== ОБРАБОТКА ФАЙЛОВ ====================
+function setupFileInputs() {
+    const fileInputs = document.querySelectorAll('.input-file input[type="file"]');
+
+    fileInputs.forEach(input => {
+        input.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            const inputFileContainer = event.target.closest('.input-file');
+
+            if (file && inputFileContainer) {
+                const fileNameDisplay = inputFileContainer.querySelector('.input-file-text');
+                if (fileNameDisplay) {
+                    fileNameDisplay.textContent = file.name;
+                }
+            }
+        });
+    });
+}
+
+// ==================== АВТОМАТИЧЕСКОЕ ИЗМЕНЕНИЕ РАЗМЕРА TEXTAREA ====================
+function autoResize(element) {
+    element.style.height = "auto";
+    element.style.height = element.scrollHeight + "px";
+}
+// Добавляем обработчик ошибок window
+window.addEventListener('error', function(e) {
+    console.error('Глобальная ошибка JavaScript:', e.error);
+});
+
+    // Добавляем обработчик нераспознанных промисов
+window.addEventListener('unhandledrejection', function(e) {
+    console.error('Необработанное отклонение промиса:', e.reason);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1) Главная страница: заполняем список моделей, только если есть select
+  const modelSelectEl = document.getElementById('modelSelect');
+  const loadModelBtn = document.getElementById('loadModel');
+
+  if (modelSelectEl) {
+    loadModelsMain(modelSelectEl).catch(err => {
+      console.error('Не удалось загрузить модели:', err);
+      // Показать пользователю понятный placeholder
+      const opt = document.createElement('option');
+      opt.textContent = 'Ошибка загрузки списка моделей';
+      opt.disabled = true;
+      modelSelectEl.innerHTML = '';
+      modelSelectEl.appendChild(opt);
+      if (loadModelBtn) loadModelBtn.disabled = true;
+    });
+  }
+
+  // 2) Wavesurfer: если есть контейнер, инициализируем
+  const waveformEl = document.getElementById('waveform');
+  if (waveformEl && typeof WaveSurfer !== 'undefined') {
+    initWavePlayerNonFixed();
+  }
+});
+
+async function loadModelsMain(selectEl) {
+  // Плейсхолдер во время загрузки
+  selectEl.innerHTML = '';
+  const loadingOpt = document.createElement('option');
+  loadingOpt.textContent = 'Загрузка моделей...';
+  loadingOpt.disabled = true;
+  loadingOpt.selected = true;
+  selectEl.appendChild(loadingOpt);
+
+  const res = await fetch('/list_models', { cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  const models = Array.isArray(data.models) ? data.models : [];
+
+  selectEl.innerHTML = '';
+  if (models.length === 0) {
+    const opt = document.createElement('option');
+    opt.textContent = 'Модели не найдены';
+    opt.disabled = true;
+    selectEl.appendChild(opt);
+    return;
+  }
+
+  for (const m of models) {
+    const opt = document.createElement('option');
+    opt.value = m;
+    opt.textContent = m;
+    selectEl.appendChild(opt);
+  }
+
+  // Разблокируем кнопку загрузки модели, если она есть
+  const btn = document.getElementById('loadModel');
+  if (btn) btn.disabled = false;
+}
+
+function initWavePlayerNonFixed() {
+  // Если плеер уже инициализирован ранее — пропускаем
+  if (window.__waveInitDone) return;
+  window.__waveInitDone = true;
+
+  try {
+    // Если у вас уже есть initializeWaveSurfer() — оставляем как есть.
+    // Здесь лишь следим, чтобы контейнер не был фиксированным, см. CSS шаг 3.
+    console.log('Wavesurfer будет отображаться в потоке страницы (не перекрывать textarea)');
+  } catch (e) {
+    console.error('Ошибка инициализации WaveSurfer:', e);
+  }
+}
+
+</script>
+
+</body>
+</html>
