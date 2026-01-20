@@ -2,3 +2,4 @@
 *.pt
 *.msgpack
 *.bin
+.venv

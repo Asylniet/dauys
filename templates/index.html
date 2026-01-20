@@ -13,7 +13,10 @@
         <ul class="custom-menu">
             <li class="logo">
                 <a href="/">
-                    <img src="/static/logo.svg" alt="DAUYS">
+                    <div class="card">
+                        <video class="hover-video forward active" src="/static/forward.mp4" muted playsinline preload="auto"></video>
+                        <video class="hover-video backward" src="/static/backward.mp4" muted playsinline preload="auto"></video>
+                    </div>
                 </a>
             </li>
             <li><a href="/">Главная</a></li>
@@ -72,6 +75,7 @@
         <button id="downloadButton" class="btn text-general">Скачать транскрипцию</button>
     </div>
 
+<script src="/static/logo-animation.js" defer />
 <script>
 // ==================== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ====================
 let wavesurfer = null;

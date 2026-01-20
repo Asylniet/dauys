@@ -36,6 +36,7 @@ import urllib.parse
 import werkzeug.urls
 werkzeug.urls.url_quote = urllib.parse.quote
 
+log_dir = "logs"
 
 if sys.platform.startswith('win'):
     import codecs
@@ -55,7 +56,6 @@ if sys.platform.startswith('win'):
             pass
 
     # Создание директории для логов
-    log_dir = "logs"
     if not os.path.exists(log_dir):
         os.makedirs(log_dir)
 
@@ -191,13 +191,13 @@ class AppState:
         self.device = "cuda:0" if torch.cuda.is_available() else "cpu"
         # Проверяем существование директории модели перед загрузкой
         model_path = os.path.join(config.MODELS_DIR, config.DEFAULT_MODEL)
-        if os.path.exists(model_path):
-            self.load_model(model_path)
-        else:
-            logger.warning(f"Default model not found at path {model_path}. Use model loading page.")
-            self.model = None
-            self.processor = None
-            self.pipe = None
+        # if os.path.exists(model_path):
+        #     self.load_model(model_path)
+        # else:
+        #     logger.warning(f"Default model not found at path {model_path}. Use model loading page.")
+        #     self.model = None
+        #     self.processor = None
+        #     self.pipe = None
 
         try:
             self.diarizer = Segmenter()
@@ -924,4 +924,4 @@ if __name__ == "__main__":
         print("Run command: python check_redis.py for check and instructions.")
 
     # Отключаем многопоточность для избежания проблем с PyTorch
-    app.run(host="0.0.0.0", port=5000, threaded=False, processes=1)
+    app.run(host="0.0.0.0", port=5001, threaded=False, processes=1)
